@@ -61,7 +61,16 @@ It appears automatically on `/teaching/#notes`, at `/notes/<filename>/`, and in
 
 ## To do
 
+- **Rename the GitHub account** to something like `abhiramsrinivas`, for a URL
+  that reads well on a PhD application. Three steps, in this order:
+  1. Settings → Account → Change username.
+  2. Rename this repo to `<newname>.github.io` — renaming the *account* does not
+     rename the repo, and a user Pages site only works when the two match.
+  3. Update `url` and `profiles.GitHub` in `src/_data/site.json`, then push.
+     Those feed the canonical tags, sitemap, Open Graph URLs and JSON-LD.
 - Swap the hero monogram for a real photograph: add `src/assets/img/abhiram.jpg`
   and replace the `.hero-photo` block in `src/index.njk` with an `<img>`.
 - Fill in ORCID / arXiv / Google Scholar in `src/_data/site.json` once they exist.
-- Regenerate `src/assets/img/og-card.png` if the tagline changes.
+- Regenerate `src/assets/img/og-card.png` if the tagline changes. It's built by a
+  throwaway PIL script and stands Georgia in for Caprasimo, which PIL can't read
+  from woff2 — worth redoing properly if you care about how the card looks.
