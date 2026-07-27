@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+title: Research
+description: Yang–Mills energy on 4-manifolds, stable homotopy theory, TQFTs and categorification — the research projects Abhiram Srinivas is working on.
+bodyClass: inner
+permalink: /research/
+---
+
+<section class="page-head">
+  <p class="kicker kicker--alt">Research</p>
+  <h1 class="page-title">Yang&ndash;Mills, spectra, and what survives a change of shape</h1>
+  <p class="lede">A running account of what I'm working on and what I'm reading toward. Write to me if any of it overlaps with your own work — I'd rather talk than publish quietly.</p>
+</section>
+
+<section id="thesis" class="section section--tight">
+  <div class="panel">
+    <div class="tag-row">
+      <span class="tag tag-accent">Master's thesis</span>
+      <span class="tag tag-outline">IISc Bengaluru</span>
+      <span class="tag tag-neutral">In progress</span>
+    </div>
+    <h2 style="margin-top:0">The behaviour of Yang&ndash;Mills energy on 4-manifolds</h2>
+    <p>Supervised by Prof. Swarnendu Sil. The work sits where geometric analysis meets gauge theory: how the Yang&ndash;Mills functional behaves on four-dimensional manifolds, and what that behaviour says about the underlying topology.</p>
+    <p class="muted">Alongside the thesis I'm studying topological K-theory under Prof. Mihir Sheth.</p>
+  </div>
+</section>
+
+<section id="reading" class="section section--tight">
+  <div class="panel-grid">
+    <div class="panel">
+      <span class="tag tag-accent-2">Ongoing reading</span>
+      <h2>Stable homotopy theory</h2>
+      <p>Spectra and the Adams spectral sequence, worked through with an eye on physics: which invariants are stable, and which of them a physical theory can actually see.</p>
+    </div>
+    <div class="panel">
+      <span class="tag tag-accent-2">Ongoing reading</span>
+      <h2>TQFT &amp; gauge theory</h2>
+      <p>Topological quantum field theories, Costello's effective field theory and generalized cohomology in the Stolz&ndash;Teichner paradigm — and how diffeomorphism and conformal invariance might be understood through one cohesive topological lens.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <p class="kicker">Projects</p>
+  <h2 class="section-title">Research projects</h2>
+
+  <div class="panel-grid">
+    {% for p in projects.research %}
+      <article class="panel">
+        <div class="tag-row">
+          <span class="tag {{ "tag-accent" if p.status == "Ongoing" else "tag-neutral" }}">{{ p.status }}</span>
+          <span class="tag tag-outline">{{ p.area }}</span>
+        </div>
+        <h2 style="margin-top:0">{{ p.title }}</h2>
+        <p>{{ p.summary }}</p>
+        <p class="muted">
+          {% if p.advisor %}Advisor: {{ p.advisor }}. {% endif %}
+          {% if p.collaborators %}With {{ p.collaborators }}. {% endif %}
+          {{ p.dates }}
+        </p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="technical" class="section section--flush">
+  <p class="kicker kicker--neutral">Technical projects</p>
+  <h2 class="section-title">Computational work</h2>
+  <div class="panel-grid">
+    {% for p in projects.technical %}
+      <article class="panel">
+        <div class="tag-row">
+          <span class="tag tag-neutral">{{ p.status }}</span>
+          <span class="tag tag-outline">{{ p.area }}</span>
+        </div>
+        <h2 style="margin-top:0">{{ p.title }}</h2>
+        <p>{{ p.summary }}</p>
+        <p class="muted">{% if p.context %}{{ p.context }}. {% endif %}{{ p.dates }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>

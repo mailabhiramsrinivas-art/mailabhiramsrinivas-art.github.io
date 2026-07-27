@@ -1,0 +1,67 @@
+# Research projects, drawn from Abhiram's CV (CV_2, July 2026).
+# Summaries paraphrase the CV bullets — review before publishing.
+
+research:
+  - title: "Homotopical (3+1) Gravity"
+    area: "Quantum gravity · Homotopy theory"
+    advisor: "Dr. B. S. Ramachandra"
+    status: "Ongoing"
+    summary: >-
+      Exploring the topological properties of the map φ′ : M → ΣA, using suspensions and
+      adjunctions to move the system into the loop space of the spacetime manifold M. The
+      work treats the underlying structure as a loop-space fibration of M and asks what the
+      James construction J(M) implies for fundamental quantum gravity frameworks.
+
+  - title: "Categorification of Serre Pages & the EHP Sequence"
+    area: "Algebraic topology"
+    advisor: "Dr. B. S. Ramachandra"
+    status: "Ongoing"
+    summary: >-
+      Investigating structural relations between distinct fibrations that share a common base
+      space, using Serre spectral sequences alongside the EHP sequence.
+
+  - title: "From Čech to Singular Cohomology in Zero Rest Mass Equations"
+    area: "Cohomology · Mathematical physics"
+    dates: "January 2026 – present"
+    status: "Ongoing"
+    summary: >-
+      Constructing a rigorous path mapping the Čech cohomology of positive solutions of the
+      zero rest mass equations to singular homology representations, and using Serre spectral
+      sequences to derive structural insight into the path-connectedness of the loop space
+      within the solution space.
+
+  - title: "The Projective Paradigm in Spin Networks"
+    area: "Loop quantum gravity · Twistor theory"
+    collaborators: "Rahul K. Balaji, Meenakshi Venkatadri, Charu Gupta"
+    status: "Ongoing"
+    summary: >-
+      Developing a mathematical framework that expresses spin networks explicitly using
+      twistors assigned to the network edges.
+
+  - title: "Parameterizing the n-Yoneda Lemma"
+    area: "Category theory"
+    collaborators: "Rahul K. Balaji"
+    dates: "August 2025 – November 2025"
+    status: "Completed"
+    summary: >-
+      Explored methods for parameterizing the n-Yoneda lemma by way of the classical Yoneda
+      lemma, and evaluated its deeper connections to Isbell duality.
+
+  - title: "Analysis of (3+1) Gravity as a Boundary Theory"
+    area: "General relativity · Holography"
+    collaborators: "Rahul K. Balaji"
+    dates: "June 2024"
+    status: "Completed"
+    summary: >-
+      Derived the geometric and physical conditions under which (3+1) gravity can be modelled
+      as the boundary theory of a five-dimensional manifold.
+
+technical:
+  - title: "Machine Learning for Event Classification in High-Energy Physics"
+    area: "Machine learning · Particle physics"
+    context: "Course project, IISER Mohali"
+    dates: "August 2025"
+    status: "Completed"
+    summary: >-
+      Built and optimised decision trees, random forests, gradient-boosted trees (XGBoost) and
+      FastBDT to classify five particle event types from simulated Belle II detector data.

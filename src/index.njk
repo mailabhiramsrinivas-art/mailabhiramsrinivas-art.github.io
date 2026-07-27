@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+title: Abhiram Srinivas
+headerFloating: true
+heroScroll: true
+bodyClass: home
+---
+
+<div class="stage" id="stage">
+  <div class="stage-sticky">
+    <div class="stage-ground"></div>
+    <div class="stage-cream" id="creamLayer"></div>
+
+    <div class="graph-layer" id="graphLayer" aria-hidden="true">
+      <nav-graph layout="constellation" grid style="height:100%"></nav-graph>
+    </div>
+
+    <div class="graph-caption" id="graphCap" aria-hidden="true">
+      <p class="kicker">The whole site, at once</p>
+      <p>Every dot is a link. Drag them around — they'll settle back.</p>
+    </div>
+
+    <div class="hero" id="heroLayer">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">{{ site.tagline }}</p>
+          <h1 class="hero-title">Abhiram<br>Srinivas</h1>
+          <p class="lede">BS-MS student at IISER Mohali, currently a visiting master's student at IISc — writing a thesis on Yang&ndash;Mills energy on 4-manifolds, and trying to bridge stable homotopy theory with fundamental physics.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#about">Read more</a>
+            <a class="btn btn-ghost" href="/cv/">See the CV</a>
+          </div>
+        </div>
+        <div class="hero-photo washed" role="img" aria-label="Abhiram Srinivas">
+          <span class="monogram">AS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" id="cue" aria-hidden="true">
+      <span>Scroll for the map</span>
+      <span class="scroll-cue-line"></span>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <section id="about" class="section">
+    <p class="kicker">About me</p>
+    <h2 class="section-title">Chasing the topology hiding underneath physics</h2>
+    <div class="prose-grid">
+      <p>I'm a theoretical physics and mathematics student working to bridge stable homotopy-theoretic machinery and fundamental physics. My master's thesis at the Indian Institute of Science, under Prof. Swarnendu Sil, studies the behaviour of Yang&ndash;Mills energy on four-dimensional manifolds.</p>
+      <p>My foundational goal is to understand how invariants under topological change dictate physical observables — and how diffeomorphism and conformal invariance can be read through a single cohesive topological lens.</p>
+      <p>Away from the thesis I mentor in mathematical physics at CFRCE and co-develop educational platforms that use generative AI to make hard academic ideas reachable. I'm now looking for a PhD in mathematics or mathematical physics, and I'm always glad to meet people working nearby.</p>
+    </div>
+  </section>
+
+  <section id="interests" class="section section--tight">
+    <p class="kicker kicker--alt">Core interests</p>
+    <div class="card-grid">
+      <div class="card elev-sm"><p class="card-kicker">Algebraic topology</p><p class="card-title">Stable homotopy theory</p><p class="card-body">Spectra and the Adams spectral sequence — the machinery I keep returning to.</p></div>
+      <div class="card elev-sm"><p class="card-kicker">Quantum field theory</p><p class="card-title">TQFTs</p><p class="card-body">Topological quantum field theories, Costello's effective field theory, supersymmetric field theories.</p></div>
+      <div class="card elev-sm"><p class="card-kicker">Geometry &amp; analysis</p><p class="card-title">Gauge theory</p><p class="card-body">Yang&ndash;Mills energy on 4-manifolds; invariance under topological change.</p></div>
+      <div class="card elev-sm"><p class="card-kicker">Higher structure</p><p class="card-title">Categorification</p><p class="card-body">Homotopical algebra, category theory, and lifting invariants to see what survives.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section--flush">
+    <div class="contact-panel">
+      <div>
+        <h2 class="panel-title">Say hello</h2>
+        <p>Happy to talk about Yang&ndash;Mills, spectra, PhD positions, or teaching. Email is the surest way to reach me.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <span class="muted">{{ site.location }}</span>
+      </div>
+    </div>
+  </section>
+
+</div>

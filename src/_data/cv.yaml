@@ -1,0 +1,56 @@
+# CV content, from CV_2 (July 2026). Review before publishing.
+
+education:
+  - institution: "Indian Institute of Science (IISc), Bengaluru"
+    role: "Visiting Master's Student"
+    dates: "May 2026 – present"
+    details:
+      - "Master's thesis: *Behaviour of Yang–Mills energy on 4-manifolds*"
+      - "Advisor: Prof. Swarnendu Sil"
+      - "Additional coursework: topological K-theory under Prof. Mihir Sheth"
+
+  - institution: "Indian Institute of Science Education and Research (IISER), Mohali"
+    role: "BS-MS Dual Degree in Physics"
+    dates: "October 2022 – present"
+    details:
+      - "Currently a fourth-year student in the five-year integrated programme"
+
+interests:
+  - label: "Mathematics"
+    text: >-
+      Stable homotopy theory — spectra and the Adams spectral sequence — homotopical algebra
+      and category theory.
+  - label: "Physics"
+    text: >-
+      Topological quantum field theories, Costello's effective field theory, supersymmetric
+      field theories, and generalized cohomology in the Stolz–Teichner paradigm.
+
+experience:
+  - institution: "Centre for Fundamental Research and Creative Education (CFRCE), Bengaluru"
+    role: "Scientific Inquirer's Program participant"
+    dates: "November 2022 – present"
+    details:
+      - "Advanced, self-directed foundational study under the guidance of Dr. B. S. Ramachandra"
+      - "Mathematics: differential geometry (Visconti), algebraic topology (Hatcher), category theory (Grandis), homological algebra; currently algebraic K-theory (Milnor), homotopical algebra and algebraic geometry"
+      - "Physics: constraint dynamics (Sundermeyer), general relativity (Straumann), topics in quantum field theory, and gauge fields, knots and gravity (Baez)"
+
+teaching:
+  - institution: "Centre for Fundamental Research and Creative Education (CFRCE)"
+    role: "Research Associate & Mentor"
+    dates: "March 2024 – present"
+    details:
+      - "Mentoring selected students in theoretical physics and mathematics, guiding them through foundational advanced literature and mathematical frameworks"
+
+activities:
+  - institution: "LIBR Platform"
+    role: "Co-Developer"
+    dates: "September 2025 – present"
+    details:
+      - "A learning platform communicating complex academic concepts through gamified frameworks, using a generative-AI history simulator to contextualise academic topics"
+
+extracurricular:
+  - label: "Cubing"
+    text: "Competed in World Cube Association events."
+    url: "https://www.worldcubeassociation.org/persons/2017SRIN06"
+  - label: "Lego"
+    text: "Took part in city-wide builds, including the largest Lego Christmas tree built in Bangalore."

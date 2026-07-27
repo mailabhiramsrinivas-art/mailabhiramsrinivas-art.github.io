@@ -1,0 +1,97 @@
+---
+layout: layouts/base.njk
+title: CV
+description: Curriculum vitae of Abhiram Srinivas — IISER Mohali, IISc Bengaluru, CFRCE. Education, research experience, teaching and talks.
+bodyClass: inner
+permalink: /cv/
+---
+
+<section class="page-head">
+  <p class="kicker kicker--neutral">Curriculum vitae</p>
+  <h1 class="page-title">In short</h1>
+  <p class="lede">The full CV is a two-page PDF. Everything on it is summarised below.</p>
+  <div class="btn-row no-print">
+    <a class="btn btn-primary" href="/assets/files/abhiram-srinivas-cv.pdf" download>Download CV (PDF)</a>
+    <a class="btn btn-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <h2 class="section-title">Education</h2>
+  <div class="panel-grid">
+    {% for e in cv.education %}
+      <article class="panel">
+        <span class="tag tag-accent">{{ e.dates }}</span>
+        <h2 style="margin-top:14px">{{ e.institution }}</h2>
+        <p class="muted" style="margin-bottom:12px">{{ e.role }}</p>
+        <ul>{% for d in e.details %}<li>{{ d | markdown | safe }}</li>{% endfor %}</ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--tight">
+  <h2 class="section-title">Research interests</h2>
+  <dl class="def-list">
+    {% for i in cv.interests %}
+      <dt>{{ i.label }}</dt><dd>{{ i.text }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="section section--tight">
+  <h2 class="section-title">Research experience</h2>
+  {% for e in cv.experience %}
+    <div class="panel">
+      <span class="tag tag-accent-2">{{ e.dates }}</span>
+      <h2 style="margin-top:14px">{{ e.institution }}</h2>
+      <p class="muted" style="margin-bottom:12px">{{ e.role }}</p>
+      <ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="section section--tight">
+  <h2 class="section-title">Teaching &amp; mentoring</h2>
+  {% for e in cv.teaching %}
+    <div class="panel">
+      <span class="tag tag-accent">{{ e.dates }}</span>
+      <h2 style="margin-top:14px">{{ e.institution }}</h2>
+      <p class="muted" style="margin-bottom:12px">{{ e.role }}</p>
+      <ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="section section--tight">
+  <h2 class="section-title">Talks &amp; seminars</h2>
+  <dl class="def-list">
+    {% for t in talks %}
+      <dt>{{ t.dates }}</dt>
+      <dd>{{ t.title }}{% if t.role %} — {{ t.role }}{% endif %}</dd>
+    {% endfor %}
+  </dl>
+  <p class="muted" style="margin-top:18px"><a href="/talks/">Full details on the talks page →</a></p>
+</section>
+
+<section class="section section--tight">
+  <h2 class="section-title">Other professional activity</h2>
+  {% for e in cv.activities %}
+    <div class="panel">
+      <span class="tag tag-neutral">{{ e.dates }}</span>
+      <h2 style="margin-top:14px">{{ e.institution }}</h2>
+      <p class="muted" style="margin-bottom:12px">{{ e.role }}</p>
+      <ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="section section--flush">
+  <h2 class="section-title">Contact</h2>
+  <dl class="def-list">
+    <dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+    <dt>Also</dt><dd><a href="mailto:{{ site.emailAlt }}">{{ site.emailAlt }}</a></dd>
+    <dt>Based in</dt><dd>{{ site.location }}</dd>
+    <dt>Looking for</dt><dd>A PhD position in mathematics or mathematical physics.</dd>
+  </dl>
+</section>

@@ -1,0 +1,22 @@
+# Talks and seminars, from the CV. Review before publishing.
+
+- title: "“Talking Physics” — podcast & seminar series"
+  role: "Lead speaker & organiser"
+  dates: "August 2025 – present"
+  status: "Ongoing"
+  summary: >-
+    A seminar and podcast series I organise and speak in, preparing specialised technical
+    lectures for a mixed audience of physicists and mathematicians.
+  items:
+    - "Dependent type theory and its mathematical applications"
+    - "The Yoneda lemma and its topological corollaries"
+    - "Higher-dimensional generalisations of electromagnetism sharing identical metric signatures"
+
+- title: "Category Theory for Physicists"
+  role: "Speaker"
+  venue: "Course project seminar, IISER Mohali"
+  dates: "August 2025"
+  status: "Delivered"
+  summary: >-
+    A technical seminar on monoidal categories and their structural applications to physical
+    phenomena, including foundational quantum mechanics.

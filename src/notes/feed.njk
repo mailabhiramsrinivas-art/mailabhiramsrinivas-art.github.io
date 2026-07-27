@@ -1,0 +1,28 @@
+---
+# layout: null overrides the note layout that notes.json applies to this folder.
+layout: null
+permalink: /notes/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Notes — {{ site.name }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url }}/notes/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <updated>{% if collections.notes | length %}{{ collections.notes[0].date | rfc3339 }}{% endif %}</updated>
+  <id>{{ site.url }}/</id>
+  <author>
+    <name>{{ site.name }}</name>
+    <email>{{ site.email }}</email>
+  </author>
+  {% for note in collections.notes %}
+  <entry>
+    <title>{{ note.data.title }}</title>
+    <link href="{{ site.url }}{{ note.url }}"/>
+    <updated>{{ note.date | rfc3339 }}</updated>
+    <id>{{ site.url }}{{ note.url }}</id>
+    <summary>{{ note.data.summary }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

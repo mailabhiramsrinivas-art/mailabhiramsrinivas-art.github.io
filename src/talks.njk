@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+title: Talks & Seminars
+description: Seminars and lectures by Abhiram Srinivas — the Talking Physics series, category theory for physicists, dependent type theory and the Yoneda lemma.
+bodyClass: inner
+permalink: /talks/
+---
+
+<section class="page-head">
+  <p class="kicker">Talks &amp; seminars</p>
+  <h1 class="page-title">Saying it out loud, to people who will push back</h1>
+  <p class="lede">Seminars and lectures I've prepared and delivered. If you'd like me to speak somewhere, or want notes from any of these, just write.</p>
+</section>
+
+<section class="section section--flush">
+  <div class="panel-grid">
+    {% for t in talks %}
+      <article class="panel">
+        <div class="tag-row">
+          <span class="tag {{ "tag-accent" if t.status == "Ongoing" else "tag-neutral" }}">{{ t.status }}</span>
+          {% if t.role %}<span class="tag tag-outline">{{ t.role }}</span>{% endif %}
+        </div>
+        <h2 style="margin-top:0">{{ t.title }}</h2>
+        <p>{{ t.summary }}</p>
+        {% if t.items %}
+          <ul class="talk-items">
+            {% for item in t.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        <p class="muted">{% if t.venue %}{{ t.venue }} · {% endif %}{{ t.dates }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>

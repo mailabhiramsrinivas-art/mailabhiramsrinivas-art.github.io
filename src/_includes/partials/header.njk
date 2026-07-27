@@ -1,0 +1,25 @@
+{# Single source of truth for the nav. Replaces the header duplicated across all
+   three .dc.html source pages. Mobile disclosure is CSS-only — no JS. #}
+<header class="site-header{% if headerFloating %} site-header--floating{% endif %}">
+  <a class="site-brand" href="/">{{ site.name }}</a>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+  <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </label>
+
+  <nav class="site-nav" aria-label="Primary">
+    {% set navItems = [
+      { url: "/", label: "Home" },
+      { url: "/research/", label: "Research" },
+      { url: "/talks/", label: "Talks" },
+      { url: "/teaching/", label: "Teaching & Notes" },
+      { url: "/cv/", label: "CV" }
+    ] %}
+    {% for item in navItems %}
+      <a href="{{ item.url }}"
+         {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+    <a class="btn btn-secondary" href="mailto:{{ site.email }}">Email me</a>
+  </nav>
+</header>

@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+title: Teaching & Notes
+description: Mentoring in mathematical physics at CFRCE, the LIBR learning platform, and working notes on topology, gauge theory and category theory.
+bodyClass: inner
+permalink: /teaching/
+---
+
+<section class="page-head">
+  <p class="kicker kicker--neutral">Teaching &amp; notes</p>
+  <h1 class="page-title">Explaining it is half of understanding it</h1>
+  <p class="lede">Mentoring, writing, and the tools I build so that hard ideas stop being gatekept. This page is the informal half of the site.</p>
+</section>
+
+<section id="mentoring" class="section section--tight">
+  <div class="panel-grid">
+    <div class="panel panel--surface">
+      <span class="tag tag-accent">Mentoring</span>
+      <h2>Mathematical physics, one student at a time</h2>
+      <p>As a Research Associate and mentor at CFRCE since March 2024, I work with selected students on gauge theory, topology and the analysis that sits under both — guiding them through the foundational literature. If you're stuck somewhere in that territory, write to me; I usually have room for one or two.</p>
+    </div>
+    <div class="panel panel--surface">
+      <span class="tag tag-accent-2">Building</span>
+      <h2>LIBR — educational platforms with generative AI</h2>
+      <p>I co-develop LIBR, a learning platform that communicates complex academic concepts through gamified frameworks, using a generative-AI history simulator to give academic topics their context. Less summarising, more scaffolding the path a reader actually has to walk.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes" class="section">
+  <p class="kicker">Notes &amp; writing</p>
+  <h2 class="section-title">Working notes</h2>
+  {% if collections.notes | length %}
+    <div class="card-grid">
+      {% for note in collections.notes %}
+        <a class="card elev-sm note-card" href="{{ note.url }}">
+          <p class="card-kicker">Note</p>
+          <p class="card-title">{{ note.data.title }}</p>
+          <p class="card-body">{{ note.data.summary }}</p>
+          <p class="card-meta">{{ note.date | readableDate }}</p>
+        </a>
+      {% endfor %}
+    </div>
+    <p class="muted" style="margin-top:20px"><a href="/notes/feed.xml">Subscribe by RSS</a></p>
+  {% else %}
+    <p class="muted">Nothing published yet — the first notes are on their way.</p>
+  {% endif %}
+</section>
+
+<section id="elsewhere" class="section section--flush">
+  <p class="kicker kicker--neutral">Elsewhere</p>
+  <h2 class="section-title">Away from the mathematics</h2>
+  <dl class="def-list">
+    {% for x in cv.extracurricular %}
+      <dt>{{ x.label }}</dt>
+      <dd>{% if x.url %}<a href="{{ x.url }}" rel="noopener">{{ x.text }}</a>{% else %}{{ x.text }}{% endif %}</dd>
+    {% endfor %}
+  </dl>
+</section>

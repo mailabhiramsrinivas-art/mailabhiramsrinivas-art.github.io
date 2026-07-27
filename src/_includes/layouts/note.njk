@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+bodyClass: inner
+isNote: true
+math: true
+---
+
+<article class="note">
+  <div class="page-head">
+    <p class="kicker kicker--neutral"><a href="/teaching/#notes">Notes</a></p>
+    <h1 class="page-title">{{ title }}</h1>
+    <p class="muted"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+  </div>
+
+  <div class="section section--flush note-body">
+    {{ content | safe }}
+  </div>
+</article>
+
+<nav class="section section--flush" aria-label="Note navigation">
+  <a class="btn btn-ghost" href="/teaching/#notes">← All notes</a>
+</nav>
