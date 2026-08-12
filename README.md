@@ -68,8 +68,6 @@ It appears automatically on `/teaching/#notes`, at `/notes/<filename>/`, and in
      rename the repo, and a user Pages site only works when the two match.
   3. Update `url` and `profiles.GitHub` in `src/_data/site.json`, then push.
      Those feed the canonical tags, sitemap, Open Graph URLs and JSON-LD.
-- Swap the hero monogram for a real photograph: add `src/assets/img/abhiram.jpg`
-  and replace the `.hero-photo` block in `src/index.njk` with an `<img>`.
 - Fill in ORCID / arXiv / Google Scholar in `src/_data/site.json` once they exist.
 - Regenerate `src/assets/img/og-card.png` if the tagline changes. It's built by a
   throwaway PIL script and stands Georgia in for Caprasimo, which PIL can't read
