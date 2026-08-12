@@ -180,25 +180,31 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   padding: calc(var(--header-h) + 24px) var(--gutter) 60px;
 }
+/* Photo above the name, everything flush left. The whole hero has to fit inside
+   one 100vh stage that clips its overflow, so the vertical rhythm is tied to vh
+   as well as vw — on a short laptop window the photo and gaps shrink first. */
 .hero-inner {
   display: flex;
-  align-items: center;
-  gap: clamp(28px, 5vw, 64px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 2.4vh, 30px);
   width: 100%;
   max-width: var(--measure);
 }
-.hero-copy { flex: 1; min-width: 0; }
+.hero-copy { min-width: 0; }
 .hero-title {
   margin: 0 0 22px;
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(44px, 6.4vw, 86px);
+  /* Two lines of display type at 86px eat 172px of a stage that is only one
+     viewport tall, so height is a constraint here as much as width. */
+  font-size: clamp(40px, min(6.4vw, 9.5vh), 86px);
   line-height: 1;
   color: var(--color-text);
 }
 
 .hero-photo {
-  width: clamp(150px, 20vw, 236px);
+  width: clamp(124px, 16vh, 180px);
   aspect-ratio: 1;
   flex: none;
   border-radius: 999px;
@@ -473,7 +479,11 @@ body.inner .site-header { background: color-mix(in srgb, var(--color-neutral-100
     z-index: 1;
     padding: 40px var(--gutter) 56px;
   }
-  .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+  /* The stage is in normal flow here, so height is no longer a constraint and
+     the photo can go back to sizing off the viewport width. */
+  .hero-inner { gap: 28px; }
+  .hero-photo { width: clamp(132px, 34vw, 190px); }
+  .hero-title { font-size: clamp(44px, 11vw, 64px); }
   .page-body { border-top: 0; }
 
   .def-list { grid-template-columns: 1fr; gap: 4px 0; }
