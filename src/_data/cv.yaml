@@ -41,6 +41,28 @@ teaching:
     details:
       - "Mentoring selected students in theoretical physics and mathematics, guiding them through foundational advanced literature and mathematical frameworks"
 
+workshops:
+  - title: "Motivic Homotopy Theory: Connections and Applications"
+    venue: "SLMath (MSRI), California"
+    dates: "19 – 23 October 2026"
+    role: "Participant"
+    upcoming: true
+
+  - title: "Summer School on Gravitational Wave Astronomy"
+    venue: "ICTS, Bengaluru"
+    dates: "13 – 24 July 2026"
+    role: "Participant"
+
+  - title: "Enumerative Geometry and Categorification"
+    venue: "ICTS, Bengaluru"
+    dates: "6 – 10 July 2026"
+    role: "Participant"
+
+  - title: "Young Mathematicians Symposium"
+    venue: "IISER Mohali"
+    dates: "11 – 13 May 2026"
+    role: "Participant"
+
 activities:
   - institution: "LIBR Platform"
     role: "Co-Developer"

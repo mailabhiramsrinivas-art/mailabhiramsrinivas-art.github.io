@@ -75,6 +75,19 @@ permalink: /cv/
 </section>
 
 <section class="section section--tight">
+  <h2 class="section-title">Workshops &amp; conferences</h2>
+  <dl class="def-list">
+    {% for w in cv.workshops %}
+      <dt>{{ w.dates }}</dt>
+      <dd>
+        {{ w.title }} — {{ w.venue }}{% if w.role %} ({{ w.role }}){% endif %}
+        {% if w.upcoming %}<span class="tag tag-accent-2 tag-inline">Upcoming</span>{% endif %}
+      </dd>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="section section--tight">
   <h2 class="section-title">Other professional activity</h2>
   {% for e in cv.activities %}
     <div class="panel">
