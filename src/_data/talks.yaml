@@ -12,14 +12,10 @@
     - "The Yoneda lemma and its topological corollaries"
     - "Higher-dimensional generalisations of electromagnetism sharing identical metric signatures"
 
-# To publish the slide deck: export the Keynote to PDF, drop it at
-# src/assets/files/category-theory-for-physicists.pdf, and uncomment the
-# `slides:` line on the talk below. The Talks page and CV pick it up on build.
-
 - title: "Category Theory for Physicists"
   role: "Speaker"
   venue: "Course project seminar, IISER Mohali"
-  # slides: "/assets/files/category-theory-for-physicists.pdf"
+  slides: "/assets/files/category-theory-for-physicists.pdf"
   dates: "August 2025"
   status: "Delivered"
   summary: >-
