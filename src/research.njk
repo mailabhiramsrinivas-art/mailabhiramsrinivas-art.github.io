@@ -58,6 +58,9 @@ permalink: /research/
           {% if p.collaborators %}With {{ p.collaborators }}. {% endif %}
           {{ p.dates }}
         </p>
+        {% if p.document %}
+          <a class="btn btn-secondary" href="{{ p.document.file }}">{{ p.document.title }} (PDF{% if p.document.pages %}, {{ p.document.pages }} pages{% endif %})</a>
+        {% endif %}
       </article>
     {% endfor %}
   </div>

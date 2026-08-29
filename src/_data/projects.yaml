@@ -41,6 +41,10 @@ research:
   - title: "Parameterizing the n-Yoneda Lemma"
     area: "Category theory"
     collaborators: "Rahul K. Balaji"
+    document:
+      title: "How does n-Yoneda behave?"
+      file: "/assets/files/how-does-n-yoneda-behave.pdf"
+      pages: 8
     dates: "August 2025 – November 2025"
     status: "Completed"
     summary: >-
