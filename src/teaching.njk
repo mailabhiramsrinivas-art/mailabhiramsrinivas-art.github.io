@@ -47,6 +47,25 @@ permalink: /teaching/
   {% endif %}
 </section>
 
+<section id="free-writing" class="section section--tight">
+  <p class="kicker kicker--alt">Free writing</p>
+  <h2 class="section-title">Longer pieces, written to think</h2>
+  <div class="panel-grid">
+    {% for w in writing %}
+      <article class="panel">
+        <div class="tag-row">
+          <span class="tag tag-accent-2">{{ w.date }}</span>
+          {% if w.pages %}<span class="tag tag-outline">{{ w.pages }} pages</span>{% endif %}
+        </div>
+        <h2 style="margin-top:0">{{ w.title }}</h2>
+        {% if w.subtitle %}<p class="muted" style="margin-bottom:12px">{{ w.subtitle }}</p>{% endif %}
+        <p>{{ w.summary }}</p>
+        <a class="btn btn-secondary" href="{{ w.file }}">Read the PDF</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
 <section id="elsewhere" class="section section--flush">
   <p class="kicker kicker--neutral">Elsewhere</p>
   <h2 class="section-title">Away from the mathematics</h2>
