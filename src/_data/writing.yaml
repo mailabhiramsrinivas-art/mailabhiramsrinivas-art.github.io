@@ -1,0 +1,12 @@
+# Informal / expository writing — pieces that aren't research projects or notes.
+
+- title: "Imagination to Reality"
+  subtitle: "Building a categorical intuition"
+  date: "September 2025"
+  pages: 13
+  file: "/assets/files/imagination-to-reality.pdf"
+  summary: >-
+    An expository piece aimed at building categorical intuition in the reader. It works
+    through the Yoneda lemma, plays with it as a tool, and then pushes the same procedure
+    up into higher categories — asking where the classical lemma reappears once you look
+    at 2-categories and beyond.

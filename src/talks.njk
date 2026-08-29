@@ -28,6 +28,7 @@ permalink: /talks/
           </ul>
         {% endif %}
         <p class="muted">{% if t.venue %}{{ t.venue }} · {% endif %}{{ t.dates }}</p>
+        {% if t.slides %}<a class="btn btn-secondary" href="{{ t.slides }}">Slides (PDF)</a>{% endif %}
       </article>
     {% endfor %}
   </div>
