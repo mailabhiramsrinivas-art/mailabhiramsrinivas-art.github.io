@@ -1,0 +1,25 @@
+# Preprints and papers. Metadata verified against the arXiv API, not transcribed
+# by hand — see https://export.arxiv.org/api/query?id_list=<id>
+
+- title: "Day Convolution and Homotopy Groups on the Pointed Homotopy Category of CW Complexes"
+  authors: "Abhiram Srinivas Yedathore"
+  solo: true
+  arxiv: "2610.29239"
+  version: "v1"
+  url: "https://arxiv.org/abs/2610.29239v1"
+  pdf: "https://arxiv.org/pdf/2610.29239v1"
+  date: "21 October 2026"
+  isoDate: "2026-10-21"
+  pages: 13
+  primary: "math.AT"
+  categories: ["math.AT", "math.CT"]
+  status: "Preprint"
+  abstract: >-
+    We freely enrich the pointed homotopy category of CW complexes over abelian groups and
+    equip the resulting functor category with the enriched Day convolution induced by the
+    smash product. After identifying the convolution unit and recording the coherence maps,
+    we compute the convolution of the homotopy-group functors. For integers $n,m \geq 2$ we
+    construct a natural isomorphism $\pi_n \star \pi_m \cong \pi_{n+m}$ induced by the
+    external smash product; equivalently, the external smash product is the universal
+    natural pairing of homotopy groups. Under this identification, the symmetry
+    interchanging the two factors acts on $\pi_{n+m}$ by multiplication by $(-1)^{nm}$.
