@@ -47,6 +47,20 @@ bodyClass: home
 
 <div class="page-body">
 
+  {% if publications | length %}
+    {% set pub = publications[0] %}
+    <section id="latest" class="section section--tight" style="padding-top:clamp(48px,6vw,72px)">
+      <p class="kicker">Latest preprint</p>
+      <a class="panel pub-callout" href="/research/#publications">
+        <h2 class="pub-title">{{ pub.title }}</h2>
+        <p class="muted">arXiv:{{ pub.arxiv }} [{{ pub.primary }}] · {{ pub.date }}{% if pub.solo %} · sole author{% endif %}</p>
+        <span class="pub-callout-cue">Read the abstract &rarr;</span>
+      </a>
+    </section>
+  {% endif %}
+
+  <section id="about" class="section"><div class="page-body">
+
   <section id="about" class="section">
     <p class="kicker">About me</p>
     <h2 class="section-title">Chasing the topology hiding underneath physics</h2>

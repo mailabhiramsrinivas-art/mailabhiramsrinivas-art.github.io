@@ -3,6 +3,7 @@ layout: layouts/base.njk
 title: Research
 description: Yang–Mills energy on 4-manifolds, stable homotopy theory, TQFTs and categorification — the research projects Abhiram Srinivas is working on.
 bodyClass: inner
+math: true
 permalink: /research/
 ---
 
@@ -10,6 +11,32 @@ permalink: /research/
   <p class="kicker kicker--alt">Research</p>
   <h1 class="page-title">Yang&ndash;Mills, spectra, and what survives a change of shape</h1>
   <p class="lede">A running account of what I'm working on and what I'm reading toward. Write to me if any of it overlaps with your own work — I'd rather talk than publish quietly.</p>
+</section>
+
+<section id="publications" class="section section--tight">
+  <p class="kicker">Publications</p>
+  <h2 class="section-title">Preprints</h2>
+  <div class="pub-list">
+    {% for pub in publications %}
+      <article class="panel pub">
+        <div class="tag-row">
+          <span class="tag tag-accent">{{ pub.status }}</span>
+          {% for c in pub.categories %}<span class="tag tag-outline">{{ c }}</span>{% endfor %}
+          {% if pub.pages %}<span class="tag tag-neutral">{{ pub.pages }} pages</span>{% endif %}
+        </div>
+        <h3 class="pub-title">{{ pub.title }}</h3>
+        <p class="muted pub-meta">
+          {{ pub.authors }}{% if pub.solo %} (sole author){% endif %} ·
+          arXiv:{{ pub.arxiv }}{{ pub.version }} · {{ pub.date }}
+        </p>
+        <div class="pub-abstract">{{ pub.abstract | markdown | safe }}</div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ pub.url }}" rel="noopener">Read on arXiv</a>
+          <a class="btn btn-secondary" href="{{ pub.pdf }}" rel="noopener">PDF</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
 </section>
 
 <section id="thesis" class="section section--tight">
