@@ -79,6 +79,25 @@ permalink: /cv/
 </section>
 
 <section class="section section--tight">
+  <h2 class="section-title">Service &amp; refereeing</h2>
+  {% for s in cv.service %}
+    <div class="panel">
+      {% if s.dates %}<span class="tag tag-accent-2">{{ s.dates }}</span>{% endif %}
+      <h2 style="margin-top:{{ "14px" if s.dates else "0" }}">
+        {% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.organisation }}</a>{% else %}{{ s.organisation }}{% endif %}
+      </h2>
+      <p class="muted" style="margin-bottom:12px">{{ s.role }}</p>
+      <ul>{% for d in s.details %}<li>{{ d }}</li>{% endfor %}</ul>
+      {% if s.profile %}
+        <p class="muted" style="margin:10px 0 0">
+          <a href="{{ s.profile }}" rel="noopener">{{ s.profileLabel or "Profile" }} &rarr;</a>
+        </p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</section>
+
+<section class="section section--tight">
   <h2 class="section-title">Talks &amp; seminars</h2>
   <dl class="def-list">
     {% for t in talks %}
