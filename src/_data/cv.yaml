@@ -70,6 +70,18 @@ activities:
     details:
       - "A learning platform communicating complex academic concepts through gamified frameworks, using a generative-AI history simulator to contextualise academic topics"
 
+# Refereeing and editorial work. `dates` is optional — leave it out and the CV
+# page simply renders the role without a date tag.
+service:
+  - organisation: "zbMATH Open"
+    role: "Reviewer"
+    dates: "October 2026 – present"
+    url: "https://zbmath.org/"
+    profile: "https://zbmath.org/authors/yedathore.abhiram-srinivas"
+    profileLabel: "zbMATH author profile"
+    details:
+      - "Write reviews of research articles for the zbMATH Open reviewing database"
+
 extracurricular:
   - label: "Cubing"
     text: "Competed in World Cube Association events."
