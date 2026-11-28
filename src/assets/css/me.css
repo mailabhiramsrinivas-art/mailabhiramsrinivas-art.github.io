@@ -1,0 +1,420 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   "This is me" — the one loud page on the site.
+   Loaded only by /this-is-me/ (through the pageCss hook in base.njk), so none
+   of it can leak into the calm academic pages. Everything is scoped under
+   body.me for the same reason.
+
+   Palette and mood come from Abhiram's own monsoon photographs: laterite
+   orange, wet leaf green, mango yellow, a break of blue sky. Light ground,
+   flat saturated colour, no gradients.
+   ══════════════════════════════════════════════════════════════════════ */
+
+body.me {
+  /* Pulled straight out of the photographs. */
+  --me-cream:   #FFF2E3;  /* the page itself — very light, warm */
+  --me-sand:    #FBE6CE;  /* a half-step down, for panels */
+  --me-ink:     #2A1E16;
+
+  --c-terra:    #E2572B;  /* laterite, roof tile, brick */
+  --c-mango:    #F5A623;  /* ripe yellow */
+  --c-leaf:     #4C9A2A;  /* wet new growth */
+  --c-forest:   #24693F;  /* the dark side of the canopy */
+  --c-sky:      #2D8FD5;  /* the one clear afternoon */
+
+  background: var(--me-cream);
+  color: var(--me-ink);
+  overflow-x: hidden;
+}
+
+/* ---------- the photographs ---------- */
+/* All of them are stacked in one fixed layer; a scroll observer fades exactly
+   one in at a time. Washed back with cream so the page stays light and every
+   piece of text keeps its contrast. */
+
+/* The layer lives inside <main>, so it must be pushed explicitly behind the
+   sections: a positioned element paints above static content regardless of
+   source order, which would otherwise bury every heading and panel. */
+.me-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--me-cream);
+}
+.me-hero,
+.me-marquee,
+.me-section { position: relative; z-index: 1; }
+.me-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  /* The monsoon light in these is flat and grey; lifted and warmed so the
+     greens and the laterite actually sing. */
+  filter: brightness(1.14) saturate(1.45) contrast(1.04);
+  transition: opacity 1.1s ease;
+}
+.me-shot.is-on { opacity: 1; }
+
+/* The cream wash — thin enough now to let the photographs come forward. */
+.me-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--me-cream) 58%, transparent);
+}
+
+/* ---------- page chrome ---------- */
+
+body.me .site-header {
+  background: color-mix(in srgb, var(--me-cream) 86%, transparent);
+  border-bottom: 2px solid var(--me-ink);
+}
+body.me .site-brand { color: var(--me-ink); }
+body.me .site-nav a { color: color-mix(in srgb, var(--me-ink) 72%, transparent); }
+body.me .site-nav a:hover,
+body.me .site-nav a[aria-current="page"] { color: var(--c-terra); }
+body.me .site-nav .btn {
+  color: var(--me-ink);
+  border-color: var(--me-ink);
+  border-width: 2px;
+}
+body.me .site-nav .btn:hover { background: var(--c-mango); }
+
+body.me .site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--me-ink);
+  color: color-mix(in srgb, var(--me-cream) 76%, transparent);
+  border-top: 0;
+}
+body.me .site-footer a { color: var(--c-mango); }
+
+body.me main { position: relative; z-index: 1; }
+
+/* ---------- shared bits ---------- */
+
+.me-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.me-kicker {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--me-ink);
+  color: var(--me-cream);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.me-h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(32px, 5.5vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  max-width: 18ch;
+  color: var(--c-terra);
+}
+
+.me-section { padding: clamp(60px, 9vw, 120px) 0; }
+
+/* ---------- hero ---------- */
+
+.me-hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + 24px);
+}
+
+.me-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(62px, 15vw, 200px);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  margin: 0 0 clamp(20px, 3vw, 34px);
+  color: var(--c-terra);
+}
+/* Each word takes a different colour out of the photographs — flat, no fades. */
+.me-title i { font-style: normal; }
+.me-title i:nth-child(1) { color: var(--c-terra); }
+.me-title i:nth-child(2) { color: var(--c-leaf); }
+.me-title i:nth-child(3) { color: var(--c-sky); }
+
+.me-lede {
+  max-width: 46ch;
+  font-size: clamp(17px, 2.1vw, 21px);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--me-ink) 88%, transparent);
+  text-wrap: pretty;
+}
+
+.me-hero-note {
+  margin-top: clamp(28px, 4vw, 44px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--me-ink) 55%, transparent);
+}
+
+/* ---------- marquee ---------- */
+
+.me-marquee {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  overflow: hidden;
+  padding: 16px 0;
+  background: var(--c-terra);
+  color: var(--me-cream);
+  border-block: 2px solid var(--me-ink);
+  -webkit-user-select: none;
+          user-select: none;
+}
+.me-marquee-track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  white-space: nowrap;
+  animation: me-marquee 34s linear infinite;
+}
+.me-marquee span {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3.4vw, 40px);
+  line-height: 1;
+}
+.me-marquee .dot { color: var(--c-mango); }
+@keyframes me-marquee {
+  to { transform: translateX(-100%); }
+}
+
+/* ---------- colour cards ---------- */
+
+.me-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+}
+
+/* Flat colour blocks with a hard offset shadow — printed, not glassy. */
+.me-card {
+  --c: var(--c-sky);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 2px solid var(--me-ink);
+  border-radius: 24px;
+  background: var(--c);
+  color: var(--me-cream);
+  box-shadow: 7px 7px 0 var(--me-ink);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.me-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 var(--me-ink);
+}
+/* Mango is too light to carry cream text. */
+.me-card--dark-ink { color: var(--me-ink); }
+
+.me-card-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.me-card-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.08;
+  margin: 0;
+}
+.me-card-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 0.94;
+}
+.me-card a { color: inherit; text-underline-offset: 3px; }
+
+.me-card--loud .me-card-title { font-size: clamp(24px, 3vw, 34px); }
+
+/* ---------- fact rows ---------- */
+/* These sit on a solid card so they stay readable whichever photograph is up. */
+
+.me-facts {
+  display: grid;
+  padding: clamp(10px, 2vw, 26px) clamp(18px, 3vw, 40px);
+  background: var(--me-sand);
+  border: 2px solid var(--me-ink);
+  border-radius: 24px;
+  box-shadow: 7px 7px 0 var(--me-ink);
+}
+.me-fact {
+  --c: var(--c-leaf);
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: clamp(14px, 2.5vw, 32px);
+  align-items: baseline;
+  padding: clamp(16px, 2.2vw, 24px) 0;
+  border-top: 2px solid color-mix(in srgb, var(--me-ink) 20%, transparent);
+  transition: padding-left 0.25s ease;
+}
+.me-fact:first-child { border-top: 0; }
+.me-fact:hover { padding-left: 12px; }
+.me-fact-n {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--c);
+}
+.me-fact-text {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.me-fact-text b {
+  color: var(--c);
+  font-weight: 400;
+  font-family: var(--font-heading);
+}
+
+/* ---------- closing panel ---------- */
+
+.me-outro {
+  padding: clamp(36px, 6vw, 68px);
+  background: var(--c-mango);
+  color: var(--me-ink);
+  border: 2px solid var(--me-ink);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--me-ink);
+}
+.me-outro .me-h2 { margin-top: 0; color: var(--me-ink); }
+.me-outro .me-lede { color: var(--me-ink); }
+.me-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 13px 24px;
+  border: 2px solid var(--me-ink);
+  border-radius: 999px;
+  background: var(--me-ink);
+  color: var(--me-cream);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 5px 5px 0 var(--c-terra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.me-btn:hover {
+  color: var(--me-cream);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--c-terra);
+}
+
+/* ---------- placeholder bars ---------- */
+/* The page is a design shell for now: every bar stands in for a line of text
+   and inherits its colour from whatever it sits on, so a card's placeholders
+   read in the card's own ink. Delete these as real copy replaces them. */
+
+.ph {
+  display: block;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.3;
+}
+.ph-stack { display: flex; flex-direction: column; gap: 9px; }
+.ph-stack--lede { margin-top: 6px; max-width: 46ch; gap: 11px; }
+.ph-stack--head { margin-bottom: clamp(24px, 4vw, 40px); gap: 12px; }
+.ph-stack--body { margin-top: 4px; gap: 8px; }
+
+/* Hero */
+.ph--pill {
+  width: 190px;
+  height: 30px;
+  margin-bottom: 18px;
+  background: var(--me-ink);
+  opacity: 1;
+}
+.ph--lede { height: 15px; opacity: 0.26; }
+
+/* Section headings — in the heading colour, at heading weight. */
+.ph--head {
+  height: clamp(30px, 4.6vw, 52px);
+  border-radius: 14px;
+  background: var(--c-terra);
+  opacity: 0.92;
+}
+
+/* Marquee marks */
+.ph--mark {
+  width: 190px;
+  height: clamp(20px, 3vw, 34px);
+  border-radius: 999px;
+  opacity: 0.55;
+}
+.ph--mark-sm { width: 110px; }
+.ph--mark-lg { width: 280px; }
+
+/* Cards */
+.ph--kicker { width: 84px; height: 11px; opacity: 0.6; }
+.ph--card-title {
+  height: clamp(20px, 2.4vw, 26px);
+  border-radius: 10px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+.ph--body { height: 11px; opacity: 0.45; }
+
+/* Numbered rows */
+.ph--fact { height: 15px; background: var(--me-ink); opacity: 0.2; }
+
+/* On the mango panel the heading is ink, so its placeholder is too. */
+.me-outro .ph--head { background: var(--me-ink); }
+
+/* Closing panel */
+.ph--btn {
+  width: 230px;
+  height: 48px;
+  margin-top: 20px;
+  border-radius: 999px;
+  background: var(--me-ink);
+  opacity: 1;
+  box-shadow: 5px 5px 0 var(--c-terra);
+}
+
+/* The marquee and cards gap their children; bars shouldn't inherit that. */
+.me-card { gap: 7px; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .me-hero { min-height: 84vh; }
+  .me-fact { grid-template-columns: 1.8rem 1fr; }
+  .me-card { box-shadow: 5px 5px 0 var(--me-ink); }
+}
+
+/* Someone who asked for less motion gets the photographs without the
+   crossfade, and a marquee that sits still. */
+@media (prefers-reduced-motion: reduce) {
+  .me-shot { transition: none; }
+}
