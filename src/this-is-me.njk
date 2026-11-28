@@ -1,0 +1,133 @@
+---
+layout: layouts/base.njk
+title: This is me
+description: The non-academic half of Abhiram Srinivas.
+permalink: /this-is-me/
+bodyClass: me
+pageCss: /assets/css/me.css
+pageJs: /assets/js/me-backdrop.js
+headerFloating: true
+---
+
+{# ── Design shell ──────────────────────────────────────────────────────────
+   Deliberately empty: the layout, colour system and photo backdrop only.
+   Every .ph element is a placeholder bar standing in for a line of text —
+   swap each one for real copy as it arrives.
+   ───────────────────────────────────────────────────────────────────────── #}
+
+{# The photographs. One fixed stack; me-backdrop.js fades in whichever one
+   belongs to the section you're looking at. #}
+<div class="me-backdrop" aria-hidden="true">
+  <img class="me-shot is-on" src="/assets/img/me/sky.jpg" alt=""
+       width="1500" height="1125" fetchpriority="high" decoding="async">
+  <img class="me-shot" src="/assets/img/me/courtyard.jpg" alt=""
+       width="1500" height="1125" loading="lazy" decoding="async">
+  <img class="me-shot" src="/assets/img/me/veranda.jpg" alt=""
+       width="1500" height="1125" loading="lazy" decoding="async">
+  <img class="me-shot" src="/assets/img/me/jungle.jpg" alt=""
+       width="1500" height="1125" loading="lazy" decoding="async">
+  <img class="me-shot" src="/assets/img/me/bungalow.jpg" alt=""
+       width="1500" height="1125" loading="lazy" decoding="async">
+</div>
+
+<section class="me-hero" data-shot="0">
+  <div class="me-wrap">
+    <span class="ph ph--pill" aria-hidden="true"></span>
+    <h1 class="me-title"><i>this</i> <i>is</i> <i>me</i></h1>
+    <div class="ph-stack ph-stack--lede" aria-hidden="true">
+      <span class="ph ph--lede" style="width: 96%"></span>
+      <span class="ph ph--lede" style="width: 88%"></span>
+      <span class="ph ph--lede" style="width: 54%"></span>
+    </div>
+  </div>
+</section>
+
+{# The band keeps its rhythm without words — marks and bars only. #}
+<div class="me-marquee" aria-hidden="true">
+  <div class="me-marquee-track">
+    <span class="ph ph--mark"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-sm"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-lg"></span><span class="dot">✦</span>
+    <span class="ph ph--mark"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-lg"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-sm"></span><span class="dot">✦</span>
+  </div>
+  <div class="me-marquee-track">
+    <span class="ph ph--mark"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-sm"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-lg"></span><span class="dot">✦</span>
+    <span class="ph ph--mark"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-lg"></span><span class="dot">✦</span>
+    <span class="ph ph--mark ph--mark-sm"></span><span class="dot">✦</span>
+  </div>
+</div>
+
+{# Three-up band. #}
+<section class="me-section" data-shot="1">
+  <div class="me-wrap">
+    <span class="ph ph--pill" aria-hidden="true"></span>
+    <div class="ph-stack ph-stack--head" aria-hidden="true">
+      <span class="ph ph--head" style="width: 62%"></span>
+      <span class="ph ph--head" style="width: 38%"></span>
+    </div>
+    <div class="me-grid">
+      <article class="me-card" style="--c: var(--c-terra)">{% include "partials/me-card-ph.njk" %}</article>
+      <article class="me-card" style="--c: var(--c-forest)">{% include "partials/me-card-ph.njk" %}</article>
+      <article class="me-card" style="--c: var(--c-sky)">{% include "partials/me-card-ph.njk" %}</article>
+    </div>
+  </div>
+</section>
+
+{# Four-up band. #}
+<section class="me-section" data-shot="2">
+  <div class="me-wrap">
+    <span class="ph ph--pill" aria-hidden="true"></span>
+    <div class="ph-stack ph-stack--head" aria-hidden="true">
+      <span class="ph ph--head" style="width: 70%"></span>
+      <span class="ph ph--head" style="width: 30%"></span>
+    </div>
+    <div class="me-grid">
+      <article class="me-card" style="--c: var(--c-forest)">{% include "partials/me-card-ph.njk" %}</article>
+      <article class="me-card" style="--c: var(--c-terra)">{% include "partials/me-card-ph.njk" %}</article>
+      <article class="me-card" style="--c: var(--c-sky)">{% include "partials/me-card-ph.njk" %}</article>
+      <article class="me-card me-card--dark-ink" style="--c: var(--c-mango)">{% include "partials/me-card-ph.njk" %}</article>
+    </div>
+  </div>
+</section>
+
+{# Numbered list band. #}
+<section class="me-section" data-shot="3">
+  <div class="me-wrap">
+    <span class="ph ph--pill" aria-hidden="true"></span>
+    <div class="ph-stack ph-stack--head" aria-hidden="true">
+      <span class="ph ph--head" style="width: 56%"></span>
+      <span class="ph ph--head" style="width: 26%"></span>
+    </div>
+    <div class="me-facts" aria-hidden="true">
+      {% set factColours = ["--c-terra", "--c-leaf", "--c-sky", "--c-forest", "--c-terra"] %}
+      {% set factWidths = ["78%", "92%", "84%", "60%", "70%"] %}
+      {% for c in factColours %}
+        <div class="me-fact" style="--c: var({{ c }})">
+          <span class="me-fact-n">0{{ loop.index }}</span>
+          <span class="ph ph--fact" style="width: {{ factWidths[loop.index0] }}"></span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Closing panel. #}
+<section class="me-section" data-shot="4">
+  <div class="me-wrap">
+    <div class="me-outro" aria-hidden="true">
+      <div class="ph-stack ph-stack--head">
+        <span class="ph ph--head" style="width: 46%"></span>
+      </div>
+      <div class="ph-stack ph-stack--lede">
+        <span class="ph ph--lede" style="width: 90%"></span>
+        <span class="ph ph--lede" style="width: 62%"></span>
+      </div>
+      <span class="ph ph--btn"></span>
+    </div>
+  </div>
+</section>

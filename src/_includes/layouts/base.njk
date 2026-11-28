@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="/assets/css/webfonts.css">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/site.css">
+{# Opt-in per-page stylesheet, so a loud page can't affect the quiet ones. #}
+{% if pageCss %}<link rel="stylesheet" href="{{ pageCss }}">{% endif %}
 {% if math %}<link rel="stylesheet" href="/assets/css/katex.min.css">{% endif %}
 <link rel="alternate" type="application/atom+xml" href="/notes/feed.xml" title="Notes — {{ site.name }}">
 
@@ -40,5 +42,7 @@
 </main>
 {% include "partials/footer.njk" %}
 {% if heroScroll %}<script src="/assets/js/nav-graph.js" defer></script><script src="/assets/js/hero-scroll.js" defer></script>{% endif %}
+{# Opt-in per-page script, the counterpart of pageCss above. #}
+{% if pageJs %}<script src="{{ pageJs }}" defer></script>{% endif %}
 </body>
 </html>
