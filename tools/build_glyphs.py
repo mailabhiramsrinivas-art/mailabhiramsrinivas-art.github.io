@@ -260,6 +260,16 @@ def glyphs() -> dict:
         "Talks: a microphone and the sound coming off it.",
     )
 
+    # Sound — a cone and two arcs, for the song attached to a note.
+    g["sound"] = (
+        [[(14, 26), (24, 26), (36, 15), (36, 49), (24, 38), (14, 38), (14, 26)],
+         arc(38, 32, 11, -58, 58),
+         arc(38, 32, 18, -52, 52)],
+        [[(14, 26), (24, 26), (36, 15), (36, 49), (24, 38), (14, 38)]],
+        "rust",
+        "Sound: a cone and the air moving off it.",
+    )
+
     return g
 
 

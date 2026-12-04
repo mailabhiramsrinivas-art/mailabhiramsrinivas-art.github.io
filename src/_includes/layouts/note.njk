@@ -1,5 +1,6 @@
 ---
 layout: layouts/base.njk
+pageJs: /assets/js/song.js
 bodyClass: inner
 isNote: true
 math: true
@@ -20,6 +21,24 @@ math: true
     <figure class="note-hero">
       <img src="{{ image }}" alt="{{ imageAlt }}"
            {% if imageWidth %}width="{{ imageWidth }}" height="{{ imageHeight }}"{% endif %}>
+    </figure>
+  {% endif %}
+
+  {# A note may carry the song its author had on while reading. Opt-in by
+     design: it never autoplays, and preload="none" means the file is not
+     fetched at all until someone presses play. #}
+  {% if audio %}
+    <figure class="note-song" data-song>
+      <img src="/assets/img/glyphs/sound.svg" alt="" width="64" height="64">
+      <figcaption>
+        <span class="note-song-label">What I had on for this one</span>
+        <span class="note-song-track">{{ audioTitle }}{% if audioArtist %} &mdash; {{ audioArtist }}{% endif %}</span>
+      </figcaption>
+      <button class="note-song-btn" type="button" data-play
+              aria-label="Play the song attached to this note">
+        <span data-play-icon>&#9654;</span>
+      </button>
+      <audio preload="none" src="{{ audio }}"></audio>
     </figure>
   {% endif %}
 

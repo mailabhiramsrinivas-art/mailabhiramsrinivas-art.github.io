@@ -740,3 +740,55 @@ body.inner .site-header { background: color-mix(in srgb, var(--color-bg) 84%, tr
   line-height: 1.62;
   color: var(--color-neutral-700);
 }
+
+/* ---------- A song attached to a note ---------- */
+
+/* Opt-in by construction: nothing plays until the button is pressed, and the
+   <audio> carries preload="none" so the file is not even fetched before that.
+   Sitting between the header image and the prose, it reads as a marginal note
+   rather than something demanding to be dealt with. */
+.note-song {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(26px, 4vw, 40px);
+  padding: 14px clamp(16px, 2vw, 20px);
+  max-width: var(--measure);
+  border: 1px solid var(--color-divider);
+}
+.note-song > img { width: 36px; height: 36px; flex: none; }
+.note-song figcaption { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.note-song-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+}
+.note-song-track { font-size: 15px; line-height: 1.35; color: var(--color-text); text-wrap: pretty; }
+
+.note-song-btn {
+  margin-left: auto;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.note-song-btn:hover { background: var(--color-neutral-100); border-color: var(--color-text); }
+.note-song[data-playing] .note-song-btn { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+
+/* The note-song block is inside .note, which has no horizontal padding of its
+   own — the page head and body supply it — so it needs its own. */
+.note > .note-song { margin-inline: var(--gutter); max-width: calc(var(--measure) - var(--gutter) * 2); }
+
+@media (prefers-reduced-motion: reduce) { .note-song-btn { transition: none; } }

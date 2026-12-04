@@ -6,6 +6,8 @@ image: /assets/img/notes/ann-building.webp
 imageAlt: "An illustration of the building: a long cantilevered roof lit from beneath, over a glazed hall, with red benches and conifers in the gravel court."
 imageWidth: 1450
 imageHeight: 958
+audio: /assets/audio/cooked-by-ann.m4a
+audioTitle: "A recording I made"
 ---
 
 *All names in this account, other than my own, have been changed for privacy. The people involved will know who they are.*
