@@ -684,6 +684,79 @@ def scenes() -> dict:
          (373, 344, "stable", 15, "middle")),
         0.5,
     )
+
+    # n-Yoneda: the classical lemma used as a ladder to its own higher version.
+    # Same star of arrows twice — but upstairs the objects are functors, drawn
+    # as boxes, which is the whole content of "parameterizing" the lemma.
+    W3, H3 = 520, 346
+
+    def star(cx, cy, r, centre_box, leaf_box, leaf_r):
+        """An object determined by the arrows into it."""
+        out = []
+        if centre_box:
+            out.append(rect(cx - 19, cy - 15, 38, 30))
+        else:
+            out.append(circle(cx, cy, 8))
+        for k in range(5):
+            a = math.radians(90 + k * 72)
+            x, y = cx + r * math.cos(a), cy - r * math.sin(a)
+            if leaf_box:
+                out.append(rect(x - 14, y - 10, 28, 20))
+            else:
+                out.append(circle(x, y, leaf_r))
+            # stop the arrow short of whatever sits at either end
+            t0, t1 = 0.30, 0.76
+            out += arrow(x + (cx - x) * t0, y + (cy - y) * t0,
+                         x + (cx - x) * t1, y + (cy - y) * t1, head=5)
+        return out
+
+    shapes3 = [rect(36, 148, 182, 166), rect(266, 26, 222, 224)]
+    shapes3 += star(127, 238, 50, False, False, 4.5)
+    shapes3 += star(377, 150, 80, True, True, 0)
+    shapes3 += arrow(226, 214, 262, 178, head=6)
+
+    out["scene-n-yoneda"] = (
+        shapes3, [rect(36, 148, 182, 166)], "sky",
+        "n-Yoneda: the classical star of arrows, repeated with functors in place of objects.",
+        (W3, H3),
+        ((127, 172, "1-Yoneda", 15, "middle"),
+         (377, 50, "2-Yoneda", 15, "middle")),
+        0.3,
+    )
+
+    # Imagination to Reality: the climb, one level at a time. Points become
+    # objects, arrows become functors, and a 2-cell appears between arrows.
+    tiers, washes3 = [], []
+    xs = (112, 206, 300, 394)
+    for tier, y in enumerate((284, 182, 74)):
+        for i, x in enumerate(xs):
+            if tier == 0:
+                tiers.append(circle(x, y, 5))
+            else:
+                w, h = (30, 22) if tier == 1 else (40, 30)
+                tiers.append(rect(x - w / 2, y - h / 2, w, h))
+                if tier == 2:      # a little category living inside each object
+                    tiers.append(circle(x - 9, y, 2.4))
+                    tiers += arrow(x - 5, y, x + 8, y, head=2.6)
+                washes3.append(rect(x - w / 2, y - h / 2, w, h))
+        for a, b in zip(xs, xs[1:]):
+            pad = 7 if tier == 0 else (17 if tier == 1 else 22)
+            tiers += arrow(a + pad, y, b - pad, y, head=5)
+    # the 2-cell: an arrow between two arrows
+    tiers += arrow(159, 166, 159, 176, head=4)
+    tiers += arrow(162, 166, 162, 176, head=4)
+    tiers += arrow(470, 296, 470, 60, head=7)
+
+    out["scene-imagination"] = (
+        tiers, washes3, "sage",
+        "Imagination to Reality: points become objects, arrows become functors, "
+        "and arrows appear between the arrows.",
+        (520, 346),
+        ((54, 290, "C", 16, "middle"),
+         (54, 188, "2-C", 16, "middle"),
+         (54, 80, "n-C", 16, "middle")),
+        0.35,
+    )
     return out
 
 
@@ -718,6 +791,94 @@ def diagrams() -> dict:
     return out
 
 
+def yoneda_diagrams() -> dict:
+    """The tikz-cd diagrams from the n-Yoneda write-up, drawn rather than
+    typeset. KaTeX has no tikz-cd, and these carry the argument, so they cannot
+    just be dropped. Labels are real <text> so they stay selectable."""
+    out = {}
+
+    # Four parallel functors between two categories.
+    rows = [(46, "F"), (76, "G"), (106, "H"), (136, "I")]
+    out["ncat-parallel"] = (
+        [a for y, _ in rows for a in arrow(102, y, 358, y, head=7)],
+        [], "sand",
+        "Four parallel functors between two categories.",
+        (460, 182),
+        tuple([(70, y if False else 96, "C", 19, "middle"),
+               (392, 96, "D", 19, "middle")]
+              + [(230, y - 7, lbl, 15, "middle") for y, lbl in rows]),
+        0.0,
+    )
+
+    # The same, with natural transformations between the functors: a 2-category.
+    tri = [(52, "F"), (104, "G"), (156, "H")]
+    cells = []
+    for y0, y1 in ((52, 104), (104, 156)):
+        for x in (196, 282):
+            cells += arrow(x, y0 + 12, x, y1 - 12, head=5)
+            cells += arrow(x + 4, y0 + 12, x + 4, y1 - 12, head=5)
+    out["ncat-2category"] = (
+        [a for y, _ in tri for a in arrow(104, y, 356, y, head=7)] + cells,
+        [], "sand",
+        "Parallel functors with natural transformations between them: a 2-category.",
+        (460, 204),
+        tuple([(70, 110, "C", 19, "middle"), (400, 110, "SET", 19, "middle")]
+              + [(150, y - 8, lbl, 15, "middle") for y, lbl in tri]),
+        0.0,
+    )
+
+    # The 2-Yoneda square, twice: bare, then with the 1-Yoneda substitutions
+    # written into the two lower nodes. That substitution is the paper's point.
+    for key, left, right, note in [
+        ("ncat-square", "H(X\u2080)", "NAT(F,G)",
+         "The 2-Yoneda square."),
+        ("ncat-square-parametrised", "H(X\u2080) \u2245 NAT(F,H)", "NAT(F,G) \u2245 G(X\u2080)",
+         "The same square with the 1-Yoneda bijections substituted in."),
+    ]:
+        out[key] = (
+            [*arrow(292, 42, 430, 42, head=6),        # phi
+             *arrow(246, 58, 192, 96, head=6),        # B
+             *arrow(262, 58, 262, 170, head=6),       # A
+             *arrow(474, 58, 420, 96, head=6),        # B
+             *arrow(492, 58, 492, 170, head=6),       # A
+             *arrow(150, 126, 96, 252, head=6),       # y2
+             *arrow(372, 126, 312, 252, head=6),      # y2
+             *arrow(236, 176, 182, 128, head=6),      # Phi_H
+             *arrow(452, 176, 404, 128, head=6)],     # Phi_G
+            [], "sand", note,
+            (640, 300),
+            ((262, 46, "H", 18, "middle"), (492, 46, "G", 18, "middle"),
+             (168, 114, "B(H)", 17, "middle"), (396, 114, "B(G)", 17, "middle"),
+             (262, 190, left, 17, "middle"), (492, 190, right, 17, "middle"),
+             (72, 268, "I \u2208 B(F)", 17, "middle"),
+             (292, 268, "I \u2208 B(F)", 17, "middle"),
+             (360, 32, "\u03c6", 15, "middle"),
+             (206, 68, "B", 15, "middle"), (434, 68, "B", 15, "middle"),
+             (274, 118, "A", 15, "start"), (504, 118, "A", 15, "start"),
+             (114, 232, "y\u2082", 15, "start"), (331, 232, "y\u2082", 15, "start"),
+             (190, 162, "\u03a6H", 15, "end"), (412, 162, "\u03a6G", 15, "end")),
+            0.0,
+        )
+
+    # Isbell duality: algebra one way, geometry the other, the duality between.
+    out["ncat-isbell"] = (
+        [*arrow(118, 100, 236, 54, head=6),
+         *arrow(118, 118, 236, 170, head=6),
+         [(372, 70), (372, 152)]],
+        [], "sky",
+        "Isbell duality, with algebra one way and geometry the other.",
+        (560, 220),
+        ((70, 116, "space", 17, "middle"),
+         (372, 52, "[F, \u03bd]\u1d52\u1d56(O(X), A)", 16, "middle"),
+         (372, 176, "[F\u1d52\u1d56, \u03bd](X, Spec(A))", 16, "middle"),
+         (172, 66, "Algebra", 14, "middle"),
+         (174, 170, "geometry", 14, "middle"),
+         (382, 115, "Isbell", 14, "start")),
+        0.0,
+    )
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (strokes, washes, colour, note) in glyphs().items():
@@ -726,7 +887,7 @@ def main() -> None:
     for name, (strokes, washes, colour, note) in {**plates(), **research_plates()}.items():
         (OUT / f"{name}.svg").write_text(render_plate(name, strokes, washes, colour, note))
         print(f"wrote {name}.svg")
-    for name, spec in {**scenes(), **diagrams()}.items():
+    for name, spec in {**scenes(), **diagrams(), **yoneda_diagrams()}.items():
         strokes, washes, colour, note, size, texts, wash_op = spec
         (OUT / f"{name}.svg").write_text(
             render_sized(name, strokes, washes, colour, note, size,

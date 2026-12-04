@@ -42,8 +42,11 @@ permalink: /research/
             {%- if item.dates %}{{ item.dates }}.{% endif -%}
           </p>
         {% endif %}
-        {% if item.document or item.file %}
+        {% if item.note or item.document or item.file %}
           <div class="btn-row">
+            {% if item.note %}
+              <a class="btn btn-primary" href="{{ item.note }}">Read the full write-up</a>
+            {% endif %}
             {% if item.document %}
               <a class="btn btn-secondary" href="{{ item.document.file }}">{{ item.document.title }} (PDF{% if item.document.pages %}, {{ item.document.pages }} pages{% endif %})</a>
             {% endif %}
