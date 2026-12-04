@@ -15,7 +15,7 @@
   ];
   var LEAVES = [
     { id: 'thesis', hub: 'research', label: 'Yang–Mills thesis', href: '/research/#thesis' },
-    { id: 'homotopy', hub: 'research', label: 'Stable homotopy', href: '/research/#reading' },
+    { id: 'homotopy', hub: 'research', label: 'Stable homotopy', href: '/research/#projects' },
     { id: 'projects', hub: 'research', label: 'Projects', href: '/research/#projects' },
     { id: 'talking', hub: 'talks', label: 'Talking Physics', href: '/talks/' },
     { id: 'about', hub: 'talks', label: 'About me', href: '/#about' },

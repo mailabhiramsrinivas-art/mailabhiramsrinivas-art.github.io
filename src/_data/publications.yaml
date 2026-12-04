@@ -11,6 +11,7 @@
   date: "21 October 2026"
   isoDate: "2026-10-21"
   pages: 13
+  plate: "plate-day-convolution"
   primary: "math.AT"
   categories: ["math.AT", "math.CT"]
   status: "Preprint"

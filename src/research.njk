@@ -3,110 +3,142 @@ layout: layouts/base.njk
 title: Research
 description: Yang–Mills energy on 4-manifolds, stable homotopy theory, TQFTs and categorification — the research projects Abhiram Srinivas is working on.
 bodyClass: inner
+pageCss: /assets/css/research.css
 math: true
 permalink: /research/
 ---
 
-<section class="page-head">
+{# One row of the index. Every entry has the same shape whatever its kind, so
+   the filter chips only ever have to flip a data attribute, never a layout. #}
+{% macro entry(item, kind, kindLabel) %}
+  <li class="entry" data-kind="{{ kind }}">
+    <details>
+      <summary class="entry-row">
+        {% if item.plate %}
+          <img class="entry-plate" src="/assets/img/glyphs/{{ item.plate }}.svg"
+               alt="" width="260" height="170" loading="lazy">
+        {% else %}
+          <span class="entry-plate" aria-hidden="true"></span>
+        {% endif %}
+        <div class="entry-text">
+          <p class="entry-meta">
+            {{ kindLabel }}{% if item.area %} · {{ item.area }}{% endif %}{% if item.status %} · {{ item.status }}{% endif %}
+          </p>
+          <h3 class="entry-title">{{ item.title }}{% if item.subtitle %} <span class="text-muted">— {{ item.subtitle }}</span>{% endif %}</h3>
+          {% if item.teaser %}<p class="entry-teaser">{{ item.teaser }}</p>{% endif %}
+        </div>
+        <span class="entry-mark" aria-hidden="true"></span>
+      </summary>
+
+      <div class="entry-body">
+        <p>{{ item.summary }}</p>
+        {# Reading entries carry none of these, so the line is skipped rather
+           than rendered empty and leaving a gap. #}
+        {% if item.advisor or item.collaborators or item.context or item.dates %}
+          <p class="entry-credits">
+            {%- if item.advisor %}Advisor: {{ item.advisor }}. {% endif -%}
+            {%- if item.collaborators %}With {{ item.collaborators }}. {% endif -%}
+            {%- if item.context %}{{ item.context }}. {% endif -%}
+            {%- if item.dates %}{{ item.dates }}.{% endif -%}
+          </p>
+        {% endif %}
+        {% if item.document or item.file %}
+          <div class="btn-row">
+            {% if item.document %}
+              <a class="btn btn-secondary" href="{{ item.document.file }}">{{ item.document.title }} (PDF{% if item.document.pages %}, {{ item.document.pages }} pages{% endif %})</a>
+            {% endif %}
+            {% if item.file %}
+              <a class="btn btn-secondary" href="{{ item.file }}">Read the PDF{% if item.pages %} ({{ item.pages }} pages){% endif %}</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </details>
+  </li>
+{% endmacro %}
+
+<section class="research-head">
   <p class="kicker kicker--alt">Research</p>
-  <h1 class="page-title">Yang&ndash;Mills, spectra, and what survives a change of shape</h1>
-  <p class="lede">A running account of what I'm working on and what I'm reading toward. Write to me if any of it overlaps with your own work — I'd rather talk than publish quietly.</p>
+  <h1>Yang&ndash;Mills, spectra, and what survives a change of shape</h1>
+  <p class="lede">A running account of what I'm working on and what I'm reading toward. Write to me if any of it
+    overlaps with your own work &mdash; I'd rather talk than publish quietly.</p>
 </section>
 
-<section id="publications" class="section section--tight">
-  <p class="kicker">Publications</p>
-  <h2 class="section-title">Preprints</h2>
-  <div class="pub-list">
-    {% for pub in publications %}
-      <article class="panel pub">
-        <div class="tag-row">
-          <span class="tag tag-accent">{{ pub.status }}</span>
-          {% for c in pub.categories %}<span class="tag tag-outline">{{ c }}</span>{% endfor %}
-          {% if pub.pages %}<span class="tag tag-neutral">{{ pub.pages }} pages</span>{% endif %}
-        </div>
-        <h3 class="pub-title">{{ pub.title }}</h3>
-        <p class="muted pub-meta">
-          {{ pub.authors }}{% if pub.solo %} (sole author){% endif %} ·
-          arXiv:{{ pub.arxiv }}{{ pub.version }} · {{ pub.date }}
+<hr class="rule">
+
+{# ── Featured: the thesis and the preprint ───────────────────────────────── #}
+<section class="featured" aria-label="Featured work">
+
+  <article class="feat">
+    <div class="feat-plate">
+      <img src="/assets/img/glyphs/plate-gauge-theory.svg" alt="" width="260" height="170">
+    </div>
+    <div class="feat-text">
+      <p class="feat-meta">Master's thesis · IISc Bengaluru · In progress</p>
+      <h2 id="thesis">The behaviour of Yang&ndash;Mills energy on 4-manifolds</h2>
+      <p>Supervised by Prof. Swarnendu Sil. The work sits where geometric analysis meets gauge theory:
+        how the Yang&ndash;Mills functional behaves on four-dimensional manifolds, and what that
+        behaviour says about the underlying topology.</p>
+      <p class="feat-meta">Alongside the thesis I'm studying topological K-theory under Prof. Mihir Sheth.</p>
+    </div>
+  </article>
+
+  {% for pub in publications %}
+    <article class="feat">
+      <div class="feat-plate">
+        <img src="/assets/img/glyphs/{{ pub.plate }}.svg" alt="" width="260" height="170">
+      </div>
+      <div class="feat-text">
+        <p class="feat-meta">
+          {{ pub.status }} · arXiv:{{ pub.arxiv }}{{ pub.version }} [{{ pub.primary }}] · {{ pub.date }}
         </p>
+        <h2 id="publications">{{ pub.title }}</h2>
+        <p class="feat-meta">{{ pub.authors }}{% if pub.solo %} (sole author){% endif %}{% if pub.pages %} · {{ pub.pages }} pages{% endif %}</p>
         <div class="pub-abstract">{{ pub.abstract | markdown | safe }}</div>
         <div class="btn-row">
           <a class="btn btn-primary" href="{{ pub.url }}" rel="noopener">Read on arXiv</a>
           <a class="btn btn-secondary" href="{{ pub.pdf }}" rel="noopener">PDF</a>
         </div>
-      </article>
-    {% endfor %}
-  </div>
+      </div>
+    </article>
+  {% endfor %}
+
 </section>
 
-<section id="thesis" class="section section--tight">
-  <div class="panel">
-    <div class="tag-row">
-      <span class="tag tag-accent">Master's thesis</span>
-      <span class="tag tag-outline">IISc Bengaluru</span>
-      <span class="tag tag-neutral">In progress</span>
-    </div>
-    <h2 style="margin-top:0">The behaviour of Yang&ndash;Mills energy on 4-manifolds</h2>
-    <p>Supervised by Prof. Swarnendu Sil. The work sits where geometric analysis meets gauge theory: how the Yang&ndash;Mills functional behaves on four-dimensional manifolds, and what that behaviour says about the underlying topology.</p>
-    <p class="muted">Alongside the thesis I'm studying topological K-theory under Prof. Mihir Sheth.</p>
-  </div>
-</section>
+<hr class="rule">
 
-<section id="reading" class="section section--tight">
-  <div class="panel-grid">
-    <div class="panel">
-      <span class="tag tag-accent-2">Ongoing reading</span>
-      <h2>Stable homotopy theory</h2>
-      <p>Spectra and the Adams spectral sequence, worked through with an eye on physics: which invariants are stable, and which of them a physical theory can actually see.</p>
-    </div>
-    <div class="panel">
-      <span class="tag tag-accent-2">Ongoing reading</span>
-      <h2>TQFT &amp; gauge theory</h2>
-      <p>Topological quantum field theories, Costello's effective field theory and generalized cohomology in the Stolz&ndash;Teichner paradigm — and how diffeomorphism and conformal invariance might be understood through one cohesive topological lens.</p>
-    </div>
+{# ── The index ───────────────────────────────────────────────────────────── #}
+<section class="index" id="projects">
+  <div class="index-head">
+    <p class="kicker">Everything else</p>
+    <h2>Projects, reading and writing</h2>
   </div>
-</section>
 
-<section id="projects" class="section">
-  <p class="kicker">Projects</p>
-  <h2 class="section-title">Research projects</h2>
+  {% set nProject = projects.research | length %}
+  {% set nTechnical = projects.technical | length %}
+  {% set nReading = projects.reading | length %}
+  {% set nWriting = writing | length %}
 
-  <div class="panel-grid">
-    {% for p in projects.research %}
-      <article class="panel">
-        <div class="tag-row">
-          <span class="tag {{ "tag-accent" if p.status == "Ongoing" else "tag-neutral" }}">{{ p.status }}</span>
-          <span class="tag tag-outline">{{ p.area }}</span>
-        </div>
-        <h2 style="margin-top:0">{{ p.title }}</h2>
-        <p>{{ p.summary }}</p>
-        <p class="muted">
-          {% if p.advisor %}Advisor: {{ p.advisor }}. {% endif %}
-          {% if p.collaborators %}With {{ p.collaborators }}. {% endif %}
-          {{ p.dates }}
-        </p>
-        {% if p.document %}
-          <a class="btn btn-secondary" href="{{ p.document.file }}">{{ p.document.title }} (PDF{% if p.document.pages %}, {{ p.document.pages }} pages{% endif %})</a>
-        {% endif %}
-      </article>
-    {% endfor %}
+  {# The radios carry the filter state and must precede both the chips and the
+     list, so that a :checked rule can reach them as later siblings. #}
+  <input class="rfilter" type="radio" name="rfilter" id="rf-all" checked>
+  <input class="rfilter" type="radio" name="rfilter" id="rf-project">
+  <input class="rfilter" type="radio" name="rfilter" id="rf-technical">
+  <input class="rfilter" type="radio" name="rfilter" id="rf-reading">
+  <input class="rfilter" type="radio" name="rfilter" id="rf-writing">
+
+  <div class="chips">
+    <label for="rf-all">All <span class="chip-n">{{ nProject + nTechnical + nReading + nWriting }}</span></label>
+    <label for="rf-project">Projects <span class="chip-n">{{ nProject }}</span></label>
+    <label for="rf-technical">Technical <span class="chip-n">{{ nTechnical }}</span></label>
+    <label for="rf-reading">Reading <span class="chip-n">{{ nReading }}</span></label>
+    <label for="rf-writing">Writing <span class="chip-n">{{ nWriting }}</span></label>
   </div>
-</section>
 
-<section id="technical" class="section section--flush">
-  <p class="kicker kicker--neutral">Technical projects</p>
-  <h2 class="section-title">Computational work</h2>
-  <div class="panel-grid">
-    {% for p in projects.technical %}
-      <article class="panel">
-        <div class="tag-row">
-          <span class="tag tag-neutral">{{ p.status }}</span>
-          <span class="tag tag-outline">{{ p.area }}</span>
-        </div>
-        <h2 style="margin-top:0">{{ p.title }}</h2>
-        <p>{{ p.summary }}</p>
-        <p class="muted">{% if p.context %}{{ p.context }}. {% endif %}{{ p.dates }}</p>
-      </article>
-    {% endfor %}
-  </div>
+  <ol class="entries">
+    {% for p in projects.research %}{{ entry(p, "project", "Research project") }}{% endfor %}
+    {% for p in projects.technical %}{{ entry(p, "technical", "Technical project") }}{% endfor %}
+    {% for p in projects.reading %}{{ entry(p, "reading", "Ongoing reading") }}{% endfor %}
+    {% for w in writing %}{{ entry(w, "writing", "Writing") }}{% endfor %}
+  </ol>
 </section>

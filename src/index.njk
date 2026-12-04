@@ -2,96 +2,197 @@
 layout: layouts/base.njk
 title: Abhiram Srinivas
 headerFloating: true
-heroScroll: true
+navGraph: true
+pageCss: /assets/css/home.css
+pageJs: /assets/js/home.js
 bodyClass: home
 ---
 
-<div class="stage" id="stage">
-  <div class="stage-sticky">
-    <div class="stage-ground"></div>
-    <div class="stage-cream" id="creamLayer"></div>
+{# The reference puts a claim in the h1 and keeps the name in the header, the
+   title tag and the JSON-LD. Same here: the page opens on what the work is,
+   not on whose it is. #}
+<section class="hero-c">
+  <div class="hero-portrait washed">
+    <img src="/assets/img/abhiram.jpg" alt="Abhiram Srinivas"
+         width="600" height="600" fetchpriority="high" decoding="async">
+  </div>
+  <p class="kicker">{{ site.name }} &nbsp;·&nbsp; {{ site.tagline }}</p>
+  <h1 class="hero-claim">Reading physics through the topology underneath it</h1>
+  <p class="hero-sub">
+    BS&ndash;MS student at IISER Mohali, currently a visiting master's student at IISc,
+    writing a thesis on Yang&ndash;Mills energy on four-manifolds &mdash; and trying to
+    bridge stable homotopy theory with fundamental physics.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/research/">Read the research</a>
+    <a class="btn btn-secondary" href="/cv/">See the CV</a>
+  </div>
+</section>
 
-    <div class="graph-layer" id="graphLayer" aria-hidden="true">
-      <nav-graph layout="constellation" grid style="height:100%"></nav-graph>
+<div class="hero-band">
+  <div class="band-graph" aria-hidden="true">
+    <nav-graph layout="constellation" style="height:100%"></nav-graph>
+  </div>
+  <p class="hero-band-note mono" aria-hidden="true">every dot is a page &mdash; drag one, it settles back</p>
+</div>
+
+{# ── The stepper: four steps, one plate each ─────────────────────────────── #}
+<section id="work" class="stepper-scroll" aria-label="What I work on">
+  <div class="stepper-pin">
+    <div>
+      <p class="kicker">What I work on</p>
+      <ol class="steps" role="tablist">
+
+        <li class="step" role="tab" tabindex="0" aria-selected="true">
+          <span class="step-label">Thesis</span>
+          <div class="step-detail"><div>
+            <h2 class="step-title">Where the energy goes on a four-manifold</h2>
+            <p class="step-body">My master's thesis at IISc, under Prof. Swarnendu Sil, studies how
+              Yang&ndash;Mills energy behaves on four-dimensional manifolds &mdash; in particular
+              what happens at the points where it refuses to spread out.</p>
+            <figure class="step-mobile-fig">
+              <img src="/assets/img/glyphs/plate-gauge-theory.svg" alt="" width="260" height="170">
+            </figure>
+          </div></div>
+        </li>
+
+        <li class="step" role="tab" tabindex="0" aria-selected="false">
+          <span class="step-label">Machinery</span>
+          <div class="step-detail"><div>
+            <h2 class="step-title">Spectra, and the chart that organises them</h2>
+            <p class="step-body">Stable homotopy theory is the tool I keep returning to: spectra,
+              the Adams spectral sequence, and the long business of working out which classes
+              actually survive.</p>
+            <figure class="step-mobile-fig">
+              <img src="/assets/img/glyphs/plate-stable-homotopy.svg" alt="" width="260" height="170">
+            </figure>
+          </div></div>
+        </li>
+
+        <li class="step" role="tab" tabindex="0" aria-selected="false">
+          <span class="step-label">Field theory</span>
+          <div class="step-detail"><div>
+            <h2 class="step-title">Field theories you can cut and glue</h2>
+            <p class="step-body">Topological quantum field theories, Costello's effective field
+              theory, supersymmetric theories &mdash; the places where the physics is already
+              written in the language of cobordism.</p>
+            <figure class="step-mobile-fig">
+              <img src="/assets/img/glyphs/plate-tqft.svg" alt="" width="260" height="170">
+            </figure>
+          </div></div>
+        </li>
+
+        <li class="step" role="tab" tabindex="0" aria-selected="false">
+          <span class="step-label">The long bet</span>
+          <div class="step-detail"><div>
+            <h2 class="step-title">Lifting invariants to see what survives</h2>
+            <p class="step-body">The thread underneath all of it. If invariants under topological
+              change dictate physical observables, then lifting those invariants a level should
+              tell us something &mdash; and diffeomorphism and conformal invariance should be
+              readable through one lens.</p>
+            <figure class="step-mobile-fig">
+              <img src="/assets/img/glyphs/plate-categorification.svg" alt="" width="260" height="170">
+            </figure>
+          </div></div>
+        </li>
+
+      </ol>
     </div>
 
-    <div class="graph-caption" id="graphCap" aria-hidden="true">
-      <p class="kicker">The whole site, at once</p>
-      <p>Every dot is a link. Drag them around — they'll settle back.</p>
-    </div>
-
-    <div class="hero" id="heroLayer">
-      <div class="hero-inner">
-        <div class="hero-photo washed">
-          <img src="/assets/img/abhiram.jpg" alt="Abhiram Srinivas"
-               width="600" height="600" fetchpriority="high" decoding="async">
-        </div>
-        <div class="hero-copy">
-          <p class="kicker">{{ site.tagline }}</p>
-          <h1 class="hero-title">Abhiram<br>Srinivas</h1>
-          <p class="lede">BS-MS student at IISER Mohali, currently a visiting master's student at IISc — writing a thesis on Yang&ndash;Mills energy on 4-manifolds, and trying to bridge stable homotopy theory with fundamental physics.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#about">Read more</a>
-            <a class="btn btn-ghost" href="/cv/">See the CV</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="scroll-cue" id="cue" aria-hidden="true">
-      <span>Scroll for the map</span>
-      <span class="scroll-cue-line"></span>
+    <div class="step-figs" aria-hidden="true">
+      <figure class="step-fig" data-active>
+        <img src="/assets/img/glyphs/plate-gauge-theory.svg" alt="" width="260" height="170">
+        <figcaption>energy concentrating at a point</figcaption>
+      </figure>
+      <figure class="step-fig">
+        <img src="/assets/img/glyphs/plate-stable-homotopy.svg" alt="" width="260" height="170">
+        <figcaption>an Adams chart, and what kills a class</figcaption>
+      </figure>
+      <figure class="step-fig">
+        <img src="/assets/img/glyphs/plate-tqft.svg" alt="" width="260" height="170">
+        <figcaption>two circles in, one out</figcaption>
+      </figure>
+      <figure class="step-fig">
+        <img src="/assets/img/glyphs/plate-categorification.svg" alt="" width="260" height="170">
+        <figcaption>points become objects, equalities become arrows</figcaption>
+      </figure>
     </div>
   </div>
-</div>
+</section>
 
-<div class="page-body">
+<hr class="rule">
 
-  {% if publications | length %}
-    {% set pub = publications[0] %}
-    <section id="latest" class="section section--tight" style="padding-top:clamp(48px,6vw,72px)">
-      <p class="kicker">Latest preprint</p>
-      <a class="panel pub-callout" href="/research/#publications">
-        <h2 class="pub-title">{{ pub.title }}</h2>
-        <p class="muted">arXiv:{{ pub.arxiv }} [{{ pub.primary }}] · {{ pub.date }}{% if pub.solo %} · sole author{% endif %}</p>
-        <span class="pub-callout-cue">Read the abstract &rarr;</span>
+{# ── Where things stand ──────────────────────────────────────────────────── #}
+<section id="now" class="band">
+  <div class="band-head">
+    <p class="kicker">Where things stand</p>
+    <h2 class="band-title">What is on the desk right now</h2>
+    <p class="band-sub">One thesis in progress, one preprint out, and a standing interest in
+      meeting people working nearby.</p>
+  </div>
+
+  <div class="work-grid">
+    <a class="work-item" href="/research/#thesis">
+      <h3>Behaviour of Yang&ndash;Mills energy on 4-manifolds</h3>
+      <p class="mono">Master's thesis · IISc Bengaluru · with Prof. Swarnendu Sil</p>
+      <p>In progress. Gauge theory, geometric analysis, and the question of what the energy
+        functional does near the points where it concentrates.</p>
+      <span class="work-cue">Read more &rarr;</span>
+    </a>
+
+    {% if publications | length %}
+      {% set pub = publications[0] %}
+      <a class="work-item" href="/research/#publications">
+        <h3>{{ pub.title }}</h3>
+        <p class="mono">arXiv:{{ pub.arxiv }} [{{ pub.primary }}] · {{ pub.date }}{% if pub.solo %} · sole author{% endif %}</p>
+        <p>{{ pub.status }}. Enriching the pointed homotopy category over abelian groups and
+          putting Day convolution on the resulting functor category.</p>
+        <span class="work-cue">Read the abstract &rarr;</span>
       </a>
-    </section>
-  {% endif %}
+    {% endif %}
+  </div>
+</section>
 
-  <section id="about" class="section"><div class="page-body">
+<hr class="rule">
 
-  <section id="about" class="section">
-    <p class="kicker">About me</p>
-    <h2 class="section-title">Chasing the topology hiding underneath physics</h2>
-    <div class="prose-grid">
-      <p>I'm a theoretical physics and mathematics student working to bridge stable homotopy-theoretic machinery and fundamental physics. My master's thesis at the Indian Institute of Science, under Prof. Swarnendu Sil, studies the behaviour of Yang&ndash;Mills energy on four-dimensional manifolds.</p>
-      <p>My foundational goal is to understand how invariants under topological change dictate physical observables — and how diffeomorphism and conformal invariance can be read through a single cohesive topological lens.</p>
-      <p>Away from the thesis I mentor in mathematical physics at CFRCE and co-develop educational platforms that use generative AI to make hard academic ideas reachable. I'm now looking for a PhD in mathematics or mathematical physics, and I'm always glad to meet people working nearby.</p>
+{# ── Everything else ─────────────────────────────────────────────────────── #}
+<section id="else" class="band band--tight">
+  <div class="band-head">
+    <p class="kicker kicker--alt">Away from the thesis</p>
+    <h2 class="band-title">The other half of the week</h2>
+  </div>
+
+  <div class="glyph-cards">
+    <div class="glyph-card">
+      <img src="/assets/img/glyphs/teaching.svg" alt="" width="50" height="50">
+      <h3>Teaching</h3>
+      <p>Mathematical physics at CFRCE, plus whatever a tutorial sheet turns out to need
+        that week.</p>
     </div>
-  </section>
-
-  <section id="interests" class="section section--tight">
-    <p class="kicker kicker--alt">Core interests</p>
-    <div class="card-grid">
-      <div class="card elev-sm"><p class="card-kicker">Algebraic topology</p><p class="card-title">Stable homotopy theory</p><p class="card-body">Spectra and the Adams spectral sequence — the machinery I keep returning to.</p></div>
-      <div class="card elev-sm"><p class="card-kicker">Quantum field theory</p><p class="card-title">TQFTs</p><p class="card-body">Topological quantum field theories, Costello's effective field theory, supersymmetric field theories.</p></div>
-      <div class="card elev-sm"><p class="card-kicker">Geometry &amp; analysis</p><p class="card-title">Gauge theory</p><p class="card-body">Yang&ndash;Mills energy on 4-manifolds; invariance under topological change.</p></div>
-      <div class="card elev-sm"><p class="card-kicker">Higher structure</p><p class="card-title">Categorification</p><p class="card-body">Homotopical algebra, category theory, and lifting invariants to see what survives.</p></div>
+    <div class="glyph-card">
+      <img src="/assets/img/glyphs/mentoring.svg" alt="" width="50" height="50">
+      <h3>Mentoring</h3>
+      <p>Working with students on reading projects, and co-developing platforms that use
+        generative AI to make hard academic ideas reachable.</p>
     </div>
-  </section>
-
-  <section id="contact" class="section section--flush">
-    <div class="contact-panel">
-      <div>
-        <h2 class="panel-title">Say hello</h2>
-        <p>Happy to talk about Yang&ndash;Mills, spectra, PhD positions, or teaching. Email is the surest way to reach me.</p>
-      </div>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
-        <span class="muted">{{ site.location }}</span>
-      </div>
+    <div class="glyph-card">
+      <img src="/assets/img/glyphs/notes.svg" alt="" width="50" height="50">
+      <h3>Notes</h3>
+      <p>Write-ups of things I had to work out slowly, kept public in case they save someone
+        else the same afternoon.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-</div>
+<hr class="rule">
+
+<section id="contact" class="closing">
+  <p class="kicker kicker--neutral" style="justify-content:center">Say hello</p>
+  <h2>I'm looking for a PhD in mathematics or mathematical physics</h2>
+  <p class="band-sub" style="margin-inline:auto;max-width:48ch">Happy to talk about Yang&ndash;Mills,
+    spectra, open positions, or teaching. Email is the surest way to reach me.</p>
+  <div class="btn-row" style="margin-top:26px">
+    <a class="btn btn-primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </div>
+  <span class="mono">{{ site.location }}</span>
+</section>

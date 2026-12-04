@@ -1,0 +1,316 @@
+/* Home page only. Loaded via the layout's pageCss hook, so nothing here can
+   reach the quieter inner pages. Structure follows the reference: a centred
+   claim, a full-bleed ambient band, then bands separated by hairlines, with a
+   scroll-driven stepper doing the explaining. */
+
+/* ---------- Hero ---------- */
+
+.hero-c {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(104px, 17vh, 190px) var(--gutter) clamp(44px, 7vh, 80px);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hero-portrait {
+  width: clamp(72px, 9vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 26px;
+  background: var(--color-surface);
+}
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-c .kicker { justify-content: center; margin-bottom: 22px; }
+
+.hero-claim {
+  margin: 0 0 22px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(32px, 5.1vw, 58px);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--color-text);
+}
+
+.hero-sub {
+  margin: 0 0 32px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.62;
+  color: var(--color-neutral-700);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.hero-c .btn-row { justify-content: center; }
+
+/* ---------- Ambient band: the site map, full bleed ---------- */
+
+.hero-band {
+  position: relative;
+  height: clamp(190px, 30vh, 320px);
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+  overflow: hidden;
+  background: var(--color-neutral-100);
+}
+.hero-band .band-graph { position: absolute; inset: 0; opacity: 0.5; }
+/* The caption sits over a live graph, so it carries just enough paper behind
+   it to stay readable when a node label drifts underneath. */
+.hero-band-note {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 10px;
+  margin: 0;
+  padding: 4px 9px;
+  background: color-mix(in srgb, var(--color-neutral-100) 88%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- Bands ---------- */
+
+.rule { height: 1px; margin: 0; border: 0; background: var(--color-divider); }
+
+.band {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 118px) var(--gutter);
+}
+.band--tight { padding-block: clamp(52px, 6.5vw, 84px); }
+
+.band-head {
+  max-width: 48ch;
+  margin: 0 auto clamp(40px, 5vw, 66px);
+  text-align: center;
+}
+.band-head .kicker { justify-content: center; }
+.band-title {
+  margin: 0 0 14px;
+  font-size: clamp(27px, 3.5vw, 42px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.band-sub {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--color-neutral-700);
+  text-wrap: pretty;
+}
+
+/* ---------- Scroll stepper ---------- */
+
+/* The tall outer box is the scroll budget; the inner box pins while you move
+   through it, and home.js turns scroll progress into the active index. All of
+   that is gated on .js: with scripting off the section is an ordinary stack of
+   four fully-readable steps rather than a tall pinned panel that never changes.
+   The .js class is set by an inline script in the base layout. */
+.js .stepper-scroll { height: 330vh; }
+.stepper-pin {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.85fr) 1.15fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
+}
+.js .stepper-pin {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  padding-block: 0;
+}
+
+.steps { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--color-divider); }
+.step {
+  position: relative;
+  padding: 11px 0 11px 22px;
+}
+.js .step { cursor: pointer; }
+.step::before {
+  content: "";
+  position: absolute;
+  left: -3.5px;
+  top: 17px;
+  width: 7px;
+  height: 7px;
+  background: var(--color-neutral-400);
+  transition: background 0.25s ease;
+}
+.step[aria-selected="true"]::before { background: var(--color-accent); }
+
+.step-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+  transition: color 0.25s ease;
+}
+.step[aria-selected="true"] .step-label { color: var(--color-text); }
+.step:hover .step-label { color: var(--color-neutral-800); }
+
+.step-detail { display: grid; grid-template-rows: 1fr; }
+.step-detail > div { overflow: hidden; }
+.js .step-detail {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+}
+.js .step[aria-selected="true"] .step-detail { grid-template-rows: 1fr; opacity: 1; }
+
+.step-title {
+  margin: 12px 0 10px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(20px, 2.1vw, 27px);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  color: var(--color-neutral-700);
+  text-wrap: pretty;
+}
+.step-body {
+  margin: 0 0 4px;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--color-neutral-700);
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+
+.step-figs {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--color-divider);
+  background: var(--color-bg);
+  aspect-ratio: 26 / 17;
+  max-height: 72vh;
+}
+.step-fig {
+  grid-area: 1 / 1;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 40px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.step-fig[data-active] { opacity: 1; }
+.step-fig img { width: 100%; height: auto; }
+.step-fig figcaption {
+  position: absolute;
+  right: 14px;
+  bottom: 11px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--color-neutral-600);
+}
+
+/* ---------- Standing work ---------- */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-divider);
+}
+.work-item {
+  padding: clamp(26px, 3vw, 38px) clamp(22px, 2.6vw, 34px);
+  border-bottom: 1px solid var(--color-divider);
+  border-left: 1px solid var(--color-divider);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.2s ease;
+}
+.work-item:first-child { border-left: 0; }
+a.work-item:hover { background: var(--color-neutral-100); }
+.work-item h3 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+.work-item p { margin: 0; font-size: 15px; line-height: 1.62; color: var(--color-neutral-700); }
+.work-cue { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 11.5px; color: var(--color-accent-700); }
+
+/* ---------- Glyph cards ---------- */
+
+.glyph-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(28px, 3vw, 0px);
+}
+.glyph-card {
+  padding: 0 clamp(18px, 2.4vw, 32px);
+  border-left: 1px solid var(--color-divider);
+}
+.glyph-card:first-child { border-left: 0; padding-left: 0; }
+.glyph-card img { width: 50px; height: 50px; margin-bottom: 18px; }
+.glyph-card h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.2; }
+.glyph-card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--color-neutral-700); }
+
+/* ---------- Closing ---------- */
+
+.closing {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 128px) var(--gutter);
+  text-align: center;
+}
+.closing h2 {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.13;
+  text-wrap: balance;
+}
+.closing .btn-row { justify-content: center; }
+.closing .mono { display: block; margin-top: 18px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  /* The pinned stepper is desktop-only. Below this the steps simply stack,
+     each with its own plate, and home.js stays out of it entirely. */
+  .stepper-scroll { height: auto; }
+  .stepper-pin {
+    position: static;
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .stepper-pin .step-figs { display: none; }
+  .steps { border-left: 0; }
+  .step { padding: 0 0 36px; cursor: default; }
+  .step::before { display: none; }
+  .step-detail { grid-template-rows: 1fr; opacity: 1; }
+  .step-mobile-fig { display: block; margin: 16px 0 0; border: 1px solid var(--color-divider); padding: 14px; }
+  .step-mobile-fig img { width: 100%; }
+
+  .glyph-card { border-left: 0; padding: 0; }
+  .work-item { border-left: 0; }
+}
+
+@media (min-width: 901px) {
+  .js .step-mobile-fig { display: none; }
+  /* No JS: the pinned panel can't swap, so the per-step plates stay and the
+     single static one goes. */
+  html:not(.js) .step-figs { display: none; }
+  html:not(.js) .stepper-pin { grid-template-columns: 1fr; }
+  html:not(.js) .step-mobile-fig { max-width: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-detail, .step-fig, .step::before { transition: none; }
+}
