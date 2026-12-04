@@ -1,9 +1,16 @@
-Fonts bundled in this directory, both under the SIL Open Font License 1.1:
+Fonts bundled in this directory, all under the SIL Open Font License 1.1:
 
-  Figtree    — Copyright 2022 The Figtree Project Authors
-               https://github.com/erikdkennedy/figtree
-  Caprasimo  — Copyright 2022 The Caprasimo Project Authors
-               https://github.com/etunni/caprasimo
+  Figtree        — Copyright 2022 The Figtree Project Authors
+                   https://github.com/erikdkennedy/figtree
+  Caprasimo      — Copyright 2022 The Caprasimo Project Authors
+                   https://github.com/etunni/caprasimo
+  Source Serif 4 — Copyright 2014-2023 Adobe (http://www.adobe.com/)
+                   https://github.com/adobe-fonts/source-serif
+  IBM Plex Mono  — Copyright 2017 IBM Corp.
+                   https://github.com/IBM/plex
+
+Caprasimo is retained but no longer referenced by any stylesheet rule; see the
+--font-wordmark hook in tokens.css.
 
 The full licence text follows.
 

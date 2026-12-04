@@ -34,6 +34,9 @@ permalink: /teaching/
     <div class="card-grid">
       {% for note in collections.notes %}
         <a class="card elev-sm note-card" href="{{ note.url }}">
+          {% if note.data.image %}
+            <img class="note-thumb" src="{{ note.data.image }}" alt="" loading="lazy">
+          {% endif %}
           <p class="card-kicker">Note</p>
           <p class="card-title">{{ note.data.title }}</p>
           <p class="card-body">{{ note.data.summary }}</p>

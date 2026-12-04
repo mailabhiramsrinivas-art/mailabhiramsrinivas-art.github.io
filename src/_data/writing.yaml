@@ -1,10 +1,33 @@
 # Informal / expository writing — pieces that aren't research projects or notes.
+# Same `plate` / `teaser` contract as projects.yaml. An entry can carry either a
+# bare `file` (+ `pages`) or a `document:` block when the PDF has its own title
+# distinct from the entry's; the index template renders both.
+
+- title: "Parameterizing the n-Yoneda Lemma"
+  area: "Category theory"
+  status: "Completed"
+  collaborators: "Rahul K. Balaji"
+  dates: "August 2025 – November 2025"
+  plate: "plate-yoneda"
+  teaser: "The classical lemma used as a ladder up to its own higher-categorical version."
+  document:
+    title: "How does n-Yoneda behave?"
+    file: "/assets/files/how-does-n-yoneda-behave.pdf"
+    pages: 8
+  summary: >-
+    Explored methods for parameterizing the n-Yoneda lemma by way of the classical Yoneda
+    lemma, and evaluated its deeper connections to Isbell duality.
 
 - title: "Imagination to Reality"
   subtitle: "Building a categorical intuition"
+  area: "Category theory · Exposition"
+  status: "Published"
   date: "September 2025"
+  dates: "September 2025"
   pages: 13
   file: "/assets/files/imagination-to-reality.pdf"
+  plate: "plate-categorification"
+  teaser: "An expository run at Yoneda, then the same move pushed up into higher categories."
   summary: >-
     An expository piece aimed at building categorical intuition in the reader. It works
     through the Yoneda lemma, plays with it as a tool, and then pushes the same procedure

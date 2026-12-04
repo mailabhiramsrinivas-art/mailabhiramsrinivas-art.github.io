@@ -41,7 +41,8 @@
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
-{% if heroScroll %}<script src="/assets/js/nav-graph.js" defer></script><script src="/assets/js/hero-scroll.js" defer></script>{% endif %}
+{% if navGraph %}<script src="/assets/js/nav-graph.js" defer></script>{% endif %}
+{% if heroScroll %}<script src="/assets/js/hero-scroll.js" defer></script>{% endif %}
 {# Opt-in per-page script, the counterpart of pageCss above. #}
 {% if pageJs %}<script src="{{ pageJs }}" defer></script>{% endif %}
 </body>

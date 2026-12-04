@@ -6,25 +6,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Figtree:wght@400;600;700&display=swap');
 */
 
+/* ── RETUNED for the editorial rebuild (Dec 2026) ─────────────────────────
+   Paper lightened toward near-white, chrome stripped: radii squared, every
+   shadow re-expressed as a hairline ring so existing .panel / .card markup
+   keeps its separation without any drop shadow. Headings moved from Caprasimo
+   to Source Serif 4 at weight 400; IBM Plex Mono added for micro-labels.
+   The playful register now lives in the hand-drawn glyphs, not the type.
+   ──────────────────────────────────────────────────────────────────────── */
 :root {
-  --color-bg: #f5ead8;
-  --color-surface: #ebddc5;
-  --color-text: #201e1d;
-  --color-accent: #c67139;
-  --color-accent-2: #7a8a5e;
-  --color-divider: color-mix(in srgb, #201e1d 16%, transparent);
+  --color-bg: #fbf9f3;
+  --color-surface: #f4efe3;
+  --color-text: #221f1b;
+  --color-accent: #b2622d;
+  --color-accent-2: #6f7f55;
+  --color-divider: color-mix(in srgb, #221f1b 12%, transparent);
 
   /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
      same step of any role matches the others in visual value. */
-  --color-neutral-100: #f9f4ed;
-  --color-neutral-200: #eee7db;
-  --color-neutral-300: #dcd3c4;
-  --color-neutral-400: #c0b6a5;
-  --color-neutral-500: #a19786;
-  --color-neutral-600: #82796a;
-  --color-neutral-700: #645c50;
-  --color-neutral-800: #474238;
-  --color-neutral-900: #2e2b25;
+  --color-neutral-100: #f6f2e8;
+  --color-neutral-200: #ece6d9;
+  --color-neutral-300: #d9d2c2;
+  --color-neutral-400: #bdb5a3;
+  --color-neutral-500: #9e9583;
+  --color-neutral-600: #7f7667;
+  --color-neutral-700: #61594e;
+  --color-neutral-800: #454037;
+  --color-neutral-900: #2c2924;
 
   --color-accent-100: #fff2eb;
   --color-accent-200: #ffe1d0;
@@ -46,9 +53,13 @@
   --color-accent-2-800: #3d472b;
   --color-accent-2-900: #272e1b;
 
-  --font-heading: "Caprasimo", system-ui, sans-serif;
+  --font-heading: "Source Serif 4", "Source Serif Pro", Georgia, serif;
   --font-heading-weight: 400;
   --font-body: "Figtree", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Caprasimo stays self-hosted but is no longer wired to anything; keep this
+     hook if a single loud wordmark is ever wanted again. */
+  --font-wordmark: "Caprasimo", system-ui, sans-serif;
 
   --space-1: 4.4px;
   --space-2: 8.8px;
@@ -57,15 +68,15 @@
   --space-6: 26.4px;
   --space-8: 35.2px;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
 
-  /* Elevation — derived from the ground: soft ink-tinted shadows on a
-     light theme, a hairline edge + ambient darkness on a dark one. */
-  --shadow-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
-  --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
-  --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 22%, transparent);
+  /* Elevation is now a hairline ring rather than a drop shadow, so every
+     existing .elev-* / .panel rule reads as an editorial rule instead. */
+  --shadow-sm: 0 0 0 1px color-mix(in srgb, #221f1b 10%, transparent);
+  --shadow-md: 0 0 0 1px color-mix(in srgb, #221f1b 20%, transparent);
+  --shadow-lg: 0 0 0 1px color-mix(in srgb, #221f1b 24%, transparent);
 }
 
 body {
@@ -87,7 +98,7 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-headi
 body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading); font-weight: var(--font-heading-weight);
-  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+  line-height: 1.12; letter-spacing: -0.022em; margin: 0 0 var(--space-2);
 }
 h1 { font-size: 42px; }
 h2 { font-size: 32px; }
@@ -255,8 +266,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 .dialog-body { font-size: 14px; opacity: 0.85; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
 
-/* — rounded frame: everything softens, small controls go pill — */
-.card, .dialog { border-radius: calc(var(--radius-lg) * 1.15); }
-.btn, .tag, .seg, .input { border-radius: 999px; }
-.input { padding-inline: 14px; }
+/* — square frame: the editorial rebuild removes every pill and large radius.
+   Buttons and inputs keep a 2px corner so they still read as controls. */
+.card, .dialog { border-radius: 0; }
+.btn, .tag, .seg, .input { border-radius: 2px; }
+.input { padding-inline: 12px; }
 
