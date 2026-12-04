@@ -1,6 +1,10 @@
 ---
 title: Why spectra, and what stabilisation actually buys you
 date: 2026-07-27
+image: /assets/img/glyphs/scene-spectra.svg
+imageAlt: "A space suspended three times, with the pattern of its homotopy groups shifting and then settling into repetition."
+imageWidth: 520
+imageHeight: 346
 summary: A short note on why the stable homotopy category is a more comfortable place to work than the unstable one — and what gets lost on the way there.
 ---
 

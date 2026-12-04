@@ -3,33 +3,73 @@ layout: layouts/base.njk
 title: Talks & Seminars
 description: Seminars and lectures by Abhiram Srinivas — the Talking Physics series, category theory for physicists, dependent type theory and the Yoneda lemma.
 bodyClass: inner
+pageCss: /assets/css/talks.css
+pageJs: /assets/js/talks.js
 permalink: /talks/
 ---
 
-<section class="page-head">
+<section class="head-center">
   <p class="kicker">Talks &amp; seminars</p>
-  <h1 class="page-title">Saying it out loud, to people who will push back</h1>
-  <p class="lede">Seminars and lectures I've prepared and delivered. If you'd like me to speak somewhere, or want notes from any of these, just write.</p>
+  <h1>Saying it out loud, to people who will push back</h1>
+  <p class="lede">Seminars and lectures I've prepared and delivered. If you'd like me to speak somewhere,
+    or want notes from any of these, just write.</p>
 </section>
 
-<section class="section section--flush">
-  <div class="panel-grid">
-    {% for t in talks %}
-      <article class="panel">
-        <div class="tag-row">
-          <span class="tag {{ "tag-accent" if t.status == "Ongoing" else "tag-neutral" }}">{{ t.status }}</span>
-          {% if t.role %}<span class="tag tag-outline">{{ t.role }}</span>{% endif %}
-        </div>
-        <h2 style="margin-top:0">{{ t.title }}</h2>
+<hr class="rule">
+
+<section class="talks">
+  {% for t in talks %}
+    <article class="talk">
+      <div>
+        {% if t.glyph %}
+          <img class="talk-glyph" src="/assets/img/glyphs/{{ t.glyph }}.svg"
+               alt="" width="64" height="64" loading="lazy">
+        {% endif %}
+      </div>
+
+      <div>
+        <p class="talk-meta">
+          {{ t.status }}{% if t.role %} · {{ t.role }}{% endif %}{% if t.venue %} · {{ t.venue }}{% endif %} · {{ t.dates }}
+        </p>
+        <h2>{{ t.title }}</h2>
         <p>{{ t.summary }}</p>
+
         {% if t.items %}
           <ul class="talk-items">
             {% for item in t.items %}<li>{{ item }}</li>{% endfor %}
           </ul>
         {% endif %}
-        <p class="muted">{% if t.venue %}{{ t.venue }} · {% endif %}{{ t.dates }}</p>
-        {% if t.slides %}<a class="btn btn-secondary" href="{{ t.slides }}">Slides (PDF)</a>{% endif %}
-      </article>
-    {% endfor %}
-  </div>
+
+        {% set deck = slidedecks[t.deck] if t.deck else null %}
+        {% if deck %}
+          {# Every slide is a real image in the document. Without JS they stack
+             and are all readable; talks.js collapses them to one at a time. #}
+          <figure class="deck" data-deck>
+            <div class="deck-stage">
+              <div class="deck-slides">
+                {% for n in range(1, deck.pages + 1) %}
+                  <img src="{{ deck.dir }}/{{ n | pad2 }}.webp"
+                       alt="Slide {{ n }} of {{ deck.pages }}: {{ t.title }}"
+                       width="{{ deck.width }}" height="{{ deck.height }}"
+                       {% if n == 1 %}data-active{% else %}loading="lazy"{% endif %}>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="deck-bar">
+              <button class="deck-btn" type="button" data-prev aria-label="Previous slide">&larr;</button>
+              <span class="deck-count"><span data-current>1</span> / {{ deck.pages }}</span>
+              <button class="deck-btn" type="button" data-next aria-label="Next slide">&rarr;</button>
+              {% if t.slides %}
+                <a class="btn btn-secondary deck-dl" href="{{ t.slides }}" download>Download the PDF</a>
+              {% endif %}
+              <p class="deck-hint">arrow keys page through</p>
+            </div>
+          </figure>
+        {% elif t.slides %}
+          <div class="btn-row"><a class="btn btn-secondary" href="{{ t.slides }}">Slides (PDF)</a></div>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
 </section>

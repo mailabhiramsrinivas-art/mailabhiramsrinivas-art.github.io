@@ -37,6 +37,9 @@ export default function (eleventyConfig) {
     return d.toISOString();
   });
 
+  // Slide images are numbered 01, 02, ... so they sort correctly on disk.
+  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+
   eleventyConfig.addFilter("isoDate", (value) => {
     const d = value instanceof Date ? value : new Date(value);
     return d.toISOString().slice(0, 10);
