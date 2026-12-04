@@ -9,7 +9,9 @@ math: true
   <div class="page-head">
     <p class="kicker kicker--neutral"><a href="/teaching/#notes">Notes</a></p>
     <h1 class="page-title">{{ title }}</h1>
-    <p class="muted"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+    <p class="muted">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if authors %} · {{ authors }}{% endif %}
+    </p>
   </div>
 
   {# A note may open with a scene image: `image` is a full site path, so it can
@@ -27,5 +29,9 @@ math: true
 </article>
 
 <nav class="section section--flush" aria-label="Note navigation">
-  <a class="btn btn-ghost" href="/teaching/#notes">← All notes</a>
+  <div class="btn-row">
+    <a class="btn btn-ghost" href="/teaching/#notes">← All notes</a>
+    {# Where a note began life as a paper, the original stays downloadable. #}
+    {% if pdf %}<a class="btn btn-secondary" href="{{ pdf }}">Original PDF</a>{% endif %}
+  </div>
 </nav>
