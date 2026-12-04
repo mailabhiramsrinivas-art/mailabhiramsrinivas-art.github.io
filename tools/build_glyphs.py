@@ -247,6 +247,19 @@ def glyphs() -> dict:
         "Mentoring: something handed across.",
     )
 
+    # Talks — a microphone and the sound coming off it.
+    g["talks"] = (
+        [circle(30, 19, 9),
+         [(21, 19), (21, 27)], [(39, 19), (39, 27)],
+         arc(30, 27, 9, 0, 180),
+         arc(30, 29, 15, 0, 180),
+         line(30, 44, 30, 53), line(21, 55, 39, 55),
+         arc(50, 23, 8, -55, 55), arc(50, 23, 13, -50, 50)],
+        [circle(30, 19, 9)],
+        "rust",
+        "Talks: a microphone and the sound coming off it.",
+    )
+
     return g
 
 
@@ -632,6 +645,44 @@ def scenes() -> dict:
         (W, H),
         (),
         0.42,
+    )
+
+    # Stabilisation, for the spectra note: suspend a space repeatedly and the
+    # homotopy pattern shifts, shifts, then stops shifting. The two right-hand
+    # columns are deliberately identical — that repetition is the whole point.
+    W2, H2 = 520, 346
+    shapes, washes = [], []
+    cols = [(62, 26, 100), (186, 22, 100), (310, 19, 100), (434, 17, 100)]
+    for i, (x, r, cy) in enumerate(cols):
+        shapes.append(circle(x, cy, r))
+        washes.append(circle(x, cy, r))
+        if i:  # X itself is unsuspended; the rest are cones over it
+            top, bot = cy - 22 - 22 * i, cy + 22 + 22 * i
+            shapes += [[(x, top), (x - r, cy)], [(x, top), (x + r, cy)],
+                       [(x, bot), (x - r, cy)], [(x, bot), (x + r, cy)]]
+    for x0, x1 in ((96, 150), (220, 274), (344, 398)):
+        shapes += arrow(x0, 100, x1, 100, head=6)
+
+    # Homotopy groups underneath: radius stands in for the group, so a changed
+    # pattern is visible at a glance and an unchanged one even more so.
+    patterns = [(5, 2.5, 5, 5), (5, 5, 2.5, 5), (5, 5, 5, 2.5), (5, 5, 5, 2.5)]
+    for (x, _, _), pat in zip(cols, patterns):
+        for y, r in zip((215, 245, 275, 305), pat):
+            shapes.append(circle(x, y, r, turns=1.2))
+    # Where stabilisation starts, as a broken rule.
+    shapes += [[(248, y), (248, y + 14)] for y in (198, 222, 246, 270, 294)]
+    # And a bracket under the two columns that agree.
+    shapes += [[(284, 328), (462, 328)], [(284, 328), (284, 320)], [(462, 328), (462, 320)]]
+
+    out["scene-spectra"] = (
+        shapes, washes, "sage",
+        "Stabilisation: suspend enough times and the homotopy pattern stops changing.",
+        (W2, H2),
+        ((123, 88, "\u03a3", 17, "middle"),
+         (247, 88, "\u03a3", 17, "middle"),
+         (371, 88, "\u03a3", 17, "middle"),
+         (373, 344, "stable", 15, "middle")),
+        0.5,
     )
     return out
 

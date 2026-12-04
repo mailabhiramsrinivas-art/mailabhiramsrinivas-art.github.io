@@ -714,3 +714,29 @@ body.inner .site-header { background: color-mix(in srgb, var(--color-bg) 84%, tr
   border: 1px solid var(--color-divider);
   margin-bottom: 10px;
 }
+
+/* ---------- Centred page head ---------- */
+
+/* Shared by the pages that open on a centred claim rather than a left-aligned
+   title. research.css still carries its own copy; it can adopt this. */
+.head-center {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(84px, 12vh, 150px) var(--gutter) clamp(40px, 5vw, 64px);
+  text-align: center;
+}
+.head-center .kicker { justify-content: center; }
+.head-center h1 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.head-center .lede {
+  margin: 0 auto;
+  max-width: 54ch;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.62;
+  color: var(--color-neutral-700);
+}

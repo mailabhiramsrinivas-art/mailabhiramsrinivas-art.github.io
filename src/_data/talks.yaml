@@ -1,6 +1,7 @@
 # Talks and seminars, from the CV. Review before publishing.
 
 - title: "“Talking Physics” — podcast & seminar series"
+  glyph: "talks"
   role: "Lead speaker & organiser"
   dates: "August 2025 – present"
   status: "Ongoing"
@@ -13,9 +14,13 @@
     - "Higher-dimensional generalisations of electromagnetism sharing identical metric signatures"
 
 - title: "Category Theory for Physicists"
+  glyph: "categorification"
   role: "Speaker"
   venue: "Course project seminar, IISER Mohali"
   slides: "/assets/files/category-theory-for-physicists.pdf"
+  # Rendered to images by tools/slides_to_images.py; the key indexes
+  # src/_data/slidedecks.json. The PDF above stays the download.
+  deck: "category-theory-for-physicists"
   dates: "August 2025"
   status: "Delivered"
   summary: >-
