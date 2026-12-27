@@ -418,3 +418,161 @@ body.me main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .me-shot { transition: none; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   The guided tour
+   Six stops across an 89-second song. The page is ordinary content first:
+   with scripting off the gate stays hidden, every stop is visible, and this
+   is a plain list of links. The .js class (set inline by the layout) is what
+   turns it into a tour.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.tour { list-style: none; margin: 0; padding: 0; }
+
+.tour-stop {
+  position: relative;
+  z-index: 1;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(48px, 8vh, 96px) 0;
+}
+.tour-stop .me-kicker { background: var(--c); color: var(--me-cream); }
+.tour-stop .me-h2 { color: var(--me-ink); }
+.tour-stop .me-btn { margin-top: clamp(20px, 3vw, 30px); }
+
+/* ---------- running as a tour ---------- */
+
+/* The gate exists only for scripted visitors: without tour.js nothing can
+   start the audio, so a play button would be a lie. Hidden by default, and
+   revealed by tour.js clearing [hidden].
+
+   It must be :not([hidden]) rather than a plain .js rule — a bare `.js
+   .tour-gate { display: flex }` outranks the browser's [hidden] default, so
+   setting gate.hidden = true would not hide it and the gate would sit on top
+   of the running tour. */
+.tour-gate { display: none; }
+.js .tour-gate:not([hidden]) {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+}
+.tour-gate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: clamp(24px, 4vw, 38px); }
+
+/* While the gate is up, or a stop is not the current one, it is out of the
+   way but still in the document for anyone reading with a screen reader off
+   the accessibility tree — so it is hidden properly, not just transparent. */
+.js .tour[data-idle] { display: none; }
+.js .tour-stop { display: none; }
+.js .tour-stop[data-active] {
+  display: flex;
+  min-height: calc(100vh - var(--header-h));
+  animation: tour-in 0.7s ease both;
+}
+@keyframes tour-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Once the tour is over, or the reader asks for it, everything shows. */
+.js .tour[data-open] .tour-stop { display: flex; animation: none; min-height: 62vh; }
+
+/* ---------- the transport ---------- */
+
+.tour-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--me-ink);
+  color: var(--me-cream);
+  padding: 0 0 10px;
+}
+.js .tour-bar[hidden] { display: none; }
+
+.tour-progress { height: 3px; background: color-mix(in srgb, var(--me-cream) 25%, transparent); }
+.tour-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c-mango);
+  transition: width 0.25s linear;
+}
+
+.tour-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px var(--gutter) 0;
+}
+.tour-ctl {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: var(--me-cream);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--me-cream) 45%, transparent);
+  border-radius: 999px;
+}
+.tour-ctl:hover { background: color-mix(in srgb, var(--me-cream) 16%, transparent); border-color: var(--me-cream); }
+.tour-time {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--me-cream) 72%, transparent);
+}
+.tour-song {
+  margin: 4px auto 0;
+  max-width: 1100px;
+  padding-inline: var(--gutter);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--me-cream) 58%, transparent);
+}
+
+.tour-plain {
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  opacity: 0.75;
+}
+.tour-plain:hover { opacity: 1; }
+.tour-controls .tour-plain { margin-left: auto; color: var(--c-mango); }
+
+/* While the tour is running it owns the whole screen: the footer would
+   otherwise sit just below the fold of a full-height stop. tour.js puts the
+   class on <body> because the bar lives inside <main> and the footer is a
+   sibling of <main>, so no selector can reach from one to the other. */
+body.tour-running .site-footer { display: none; }
+
+@media (max-width: 600px) {
+  .tour-controls { gap: 10px; }
+  .tour-controls .tour-plain { font-size: 12px; }
+}
+
+/* Auto-advancing content is hostile to anyone who reads slowly, and the
+   cross-fade is motion nobody asked for. Both go; the tour still runs, and
+   the pause control is always there. */
+@media (prefers-reduced-motion: reduce) {
+  .js .tour-stop[data-active] { animation: none; }
+  .me-shot { transition: none; }
+  .tour-progress span { transition: none; }
+}
