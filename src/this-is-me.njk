@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: This is me
+description: A private page.
+permalink: /this-is-me/
+bodyClass: film-page
+pageCss: /assets/css/me.css
+pageJs: /assets/js/locked.js
+noindex: true
+---
+
+{# ── A locked page ────────────────────────────────────────────────────────
+   Two films live here. Nothing about them is in this repository in readable
+   form: assets/locked/ holds encrypted copies, tools/lock.mjs makes them, and
+   locked.js opens them for whoever has the password. ───────────────────── #}
+
+<section class="locked" data-locked aria-labelledby="locked-title">
+  <svg viewBox="0 0 200 190" width="150" aria-hidden="true">
+    <path d="M22 96C14 52 62 14 108 20c48 6 82 38 74 84-6 42-44 70-88 66C52 168 28 136 22 96Z" fill="#b4cedc" opacity=".5"/>
+    <g fill="none" stroke="#2c2924" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M71 90C69 58 78 41 100 40c23-1 31 18 29 49"/>
+      <path d="M57 90c29-3 58-2 87 0 2 20 1 39-1 58-28 3-57 3-85 0-2-19-3-38-1-58Z" fill="#efc56f"/>
+      <path d="M100 113v15"/><circle cx="100" cy="109" r="6" fill="#2c2924"/>
+    </g>
+  </svg>
+  <h1 id="locked-title">This is me</h1>
+  <p>This part is for people I know. Ask me for the password.</p>
+  <form>
+    <label class="visually-hidden" for="word">Password</label>
+    <input id="word" name="word" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+    <button class="btn btn-primary" type="submit">Open</button>
+  </form>
+  <p class="locked-said" data-said role="status"></p>
+  <noscript><p>This page needs JavaScript to open.</p></noscript>
+</section>

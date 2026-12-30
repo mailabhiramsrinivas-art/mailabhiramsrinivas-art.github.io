@@ -11,7 +11,8 @@
 {% set pageDesc = description if description else site.description %}
 <title>{% if title and page.url != "/" %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} — {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ pageDesc }}">
-<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if noindex %}<meta name="robots" content="noindex, nofollow">
+{% endif %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
 <meta property="og:type" content="{{ "article" if isNote else "website" }}">
 <meta property="og:site_name" content="{{ site.name }}">
